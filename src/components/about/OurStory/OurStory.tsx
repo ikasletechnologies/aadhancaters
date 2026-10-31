@@ -18,14 +18,14 @@ export function OurStory() {
         </div>
 
         <div className="our-story__gallery">
-          <div className="our-story__main-photo"><img src={heroImage} alt="Traditional South Indian catering feast" /></div>
+          <div className="our-story__main-photo"><img src={heroImage} alt="Traditional South Indian catering feast" loading="lazy" decoding="async" /></div>
           <blockquote className="our-story__quote">
             <Quote aria-hidden="true" />
             <p>Crafting<br /><strong>Grand</strong><br />South Indian<br /><strong>Feasts</strong></p>
             <Leaf aria-hidden="true" />
           </blockquote>
           <div className="our-story__memory">
-            <img src={heroImage} alt="A timeless South Indian food tradition" />
+            <img src={heroImage} alt="A timeless South Indian food tradition" loading="lazy" decoding="async" />
             <p>Our<br />Tradition<br />Continues <Leaf aria-hidden="true" /></p>
           </div>
         </div>

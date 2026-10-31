@@ -1,11 +1,11 @@
-import { ChefHat, Clock3, Leaf, SlidersHorizontal, UsersRound } from 'lucide-react'
+import { CookingPot, ChefHat, BookOpenText, UsersRound, Clock3, Leaf } from 'lucide-react'
 import menuImage from '@/assets/images/signature-menu.png'
 import './AboutWhyChooseUs.css'
 
 const reasons = [
-  { title: 'Authentic Taste', description: 'Traditional recipes with original flavours', icon: Leaf },
+  { title: 'Authentic Taste', description: 'Traditional recipes with original flavours', icon: CookingPot },
   { title: 'Hygienic Preparation', description: 'Clean and safe cooking environment', icon: ChefHat },
-  { title: 'Customizable Menus', description: 'Tailored to your needs and preferences', icon: SlidersHorizontal },
+  { title: 'Customizable Menus', description: 'Tailored to your needs and preferences', icon: BookOpenText },
   { title: 'Experienced Team', description: 'Friendly and professional service staff', icon: UsersRound },
   { title: 'On-Time Service', description: 'We value your time and never compromise', icon: Clock3 },
 ]

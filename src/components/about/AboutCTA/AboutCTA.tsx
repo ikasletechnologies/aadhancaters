@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import {
   ArrowRight,
   X,
@@ -118,6 +118,8 @@ export function AboutCTA() {
             src={aboutCtaBanner}
             alt="Traditional South Indian feast on banana leaf"
             className="about-cta__feast-img"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -172,13 +174,6 @@ export function AboutCTA() {
           </button>
         </div>
 
-        {/* Far Right Temple Gopuram Background Watermark */}
-        <div className="about-cta__right-bg" aria-hidden="true">
-          <img
-            src={aboutCtaBanner}
-            alt=""
-          />
-        </div>
       </div>
 
       {/* Interactive Booking Modal */}
@@ -261,13 +256,13 @@ export function AboutCTA() {
                   {/* Instant Contact Options */}
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                     <a
-                      href="tel:+919043000223"
+                      href="tel:+919344667423"
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#63050e] text-white text-xs font-bold hover:bg-[#4f040b] transition-colors"
                     >
                       <Phone className="w-4 h-4" /> Call Specialist Now
                     </a>
                     <a
-                      href={`https://wa.me/919043000223?text=Hi%20Aadhan%20Caterers,%20I%20just%20submitted%20booking%20${bookingRef}%20for%20${formData.eventType}`}
+                      href={`https://wa.me/919344667423?text=Hi%20Aadhan%20Caterers,%20I%20just%20submitted%20booking%20${bookingRef}%20for%20${formData.eventType}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#059669] text-white text-xs font-bold hover:bg-[#047857] transition-colors"
@@ -326,7 +321,7 @@ export function AboutCTA() {
                         id="phone"
                         type="tel"
                         name="phone"
-                        placeholder="e.g. +91 90430 00223"
+                        placeholder="e.g. +91 93446 67423"
                         value={formData.phone}
                         onChange={handleInputChange}
                         className={`w-full px-3.5 py-2 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#f4be52] ${

@@ -23,30 +23,7 @@
   color: #fff4dd;
 }
 
-/* Far right temple gopuram watermark & top-right banana leaves */
-.about-cta__right-bg {
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 320px;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.about-cta__right-bg img {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-  width: auto;
-  object-fit: cover;
-  object-position: right center;
-  mask-image: linear-gradient(to left, #000 65%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to left, #000 65%, transparent 100%);
-  opacity: 0.95;
-}
+/* Left banana leaf feast platter */
 
 /* Left banana leaf feast platter */
 .about-cta__left-bg {

@@ -1,14 +1,43 @@
 import { ArrowRight } from 'lucide-react'
-import menuImage from '@/assets/images/signature-menu.png'
 import './SignatureMenu.css'
 
 const menuItems = [
-  { name: 'Masala Dosa', description: 'Crispy, golden and irresistible.', badge: 'Popular' },
-  { name: 'Idli & Vada', description: 'Soft, fluffy, and a timeless favorite.', badge: 'Classic' },
-  { name: 'South Indian Meals', description: 'A traditional feast on a banana leaf.', badge: 'Signature' },
-  { name: 'Hyderabadi Biryani', description: 'Aromatic, flavorful and unforgettable.', badge: "Chef's Special" },
-  { name: 'Tiffin Varieties', description: 'A wide range of traditional tiffin items.', badge: 'All Time Favorite' },
-  { name: 'Traditional Sweets', description: 'End your meal on a sweet note.', badge: 'Must Try' },
+  {
+    name: 'Masala Dosa',
+    description: 'Crispy, golden and irresistible.',
+    badge: 'Popular',
+    image: '/images/signature/item-0.png',
+  },
+  {
+    name: 'Idli & Vada',
+    description: 'Soft, fluffy, and a timeless favorite.',
+    badge: 'Classic',
+    image: '/images/signature/item-1.png',
+  },
+  {
+    name: 'South Indian Meals',
+    description: 'A traditional feast on a banana leaf.',
+    badge: 'Signature',
+    image: '/images/signature/item-2.png',
+  },
+  {
+    name: 'Hyderabadi Biryani',
+    description: 'Aromatic, flavorful and unforgettable.',
+    badge: "Chef's Special",
+    image: '/images/signature/item-3.png',
+  },
+  {
+    name: 'Tiffin Varieties',
+    description: 'A wide range of traditional tiffin items.',
+    badge: 'All Time Favorite',
+    image: '/images/signature/item-4.png',
+  },
+  {
+    name: 'Traditional Sweets',
+    description: 'End your meal on a sweet note.',
+    badge: 'Must Try',
+    image: '/images/signature/item-5.png',
+  },
 ]
 
 export function SignatureMenu() {
@@ -26,15 +55,16 @@ export function SignatureMenu() {
         </div>
 
         <div className="signature-menu__grid">
-          {menuItems.map((item, index) => (
+          {menuItems.map((item) => (
             <article className="menu-card" key={item.name}>
-              <div
-                className="menu-card__photo"
-                style={{ backgroundImage: `url(${menuImage})`, backgroundPosition: `${index * 20}% center` }}
-                role="img"
-                aria-label={item.name}
-              >
-                <span>{item.badge}</span>
+              <div className="menu-card__photo">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="menu-card__image"
+                  loading="lazy"
+                />
+                <span className="menu-card__badge">{item.badge}</span>
               </div>
               <div className="menu-card__content">
                 <h3>{item.name}</h3>

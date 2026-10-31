@@ -8,7 +8,7 @@ const faqs = [
   ['Do you offer vegetarian and non-vegetarian food?', 'Yes. We offer dedicated vegetarian and non-vegetarian menus and follow careful preparation and service practices.'],
   ['Which locations do you serve?', 'We cater across Coimbatore and nearby locations. Contact us with your venue details so we can confirm availability and logistics.'],
   ['Can you handle live counters and traditional service?', 'Yes. Live counters, buffet service and traditional banana-leaf dining can be arranged based on your event requirements.'],
-  ['How do I request a quotation?', 'Use the enquiry form or WhatsApp us at +91 90430 00223 with your event date, location, guest count and preferred menu.'],
+  ['How do I request a quotation?', 'Use the enquiry form or WhatsApp us at +91 93446 67423 with your event date, location, guest count and preferred menu.'],
 ]
 
 const terms = [
@@ -24,11 +24,11 @@ const terms = [
 const privacy = [
   ['Information we collect', 'We may collect your name, phone number, email, event type, date, guest count, venue and message when you contact us or submit an enquiry.'],
   ['How we use information', 'We use this information to respond to enquiries, prepare quotations, plan catering services, communicate booking updates and improve our customer service.'],
-  ['WhatsApp enquiries', 'When you submit the website enquiry form, the entered details are prepared as a WhatsApp message to +91 90430 00223. WhatsApp processes that communication under its own privacy terms.'],
+  ['WhatsApp enquiries', 'When you submit the website enquiry form, the entered details are prepared as a WhatsApp message to +91 93446 67423. WhatsApp processes that communication under its own privacy terms.'],
   ['Sharing and retention', 'We do not sell personal information. Details may be shared only with team members or service providers who need them to fulfil your event, or when required by law. We retain information only as long as reasonably necessary.'],
   ['Security', 'We use reasonable measures to protect the information available to us, but no internet transmission or storage method can be guaranteed completely secure.'],
   ['Your choices', 'You may request correction or deletion of your personal information by contacting us, subject to legal and legitimate business record requirements.'],
-  ['Contact', 'For privacy questions, email info@aadhancaterers.in or call +91 90430 00223.'],
+  ['Contact', 'For privacy questions, email info@aadhancaterers.in or call +91 93446 67423.'],
 ]
 
 type InfoPageProps = { kind: 'faq' | 'terms' | 'privacy' }

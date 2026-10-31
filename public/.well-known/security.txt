@@ -1,0 +1,7 @@
+Contact: mailto:info@aadhancaterers.in
+Contact: tel:+919344667423
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, ta
+Canonical: https://aadhancaterers.com/.well-known/security.txt
+Policy: https://aadhancaterers.com/privacy-policy
+Acknowledgment: https://aadhancaterers.com/

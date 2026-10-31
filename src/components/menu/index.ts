@@ -1,2 +1,7 @@
 export { MenuHero } from './MenuHero/MenuHero'
 export { MenuProducts } from './MenuProducts/MenuProducts'
+export { TraditionalMenuHero } from './TraditionalMenuHero/TraditionalMenuHero'
+export { TraditionalMenuExplorer } from './TraditionalMenuExplorer/TraditionalMenuExplorer'
+export { BreakfastMenuView } from './BreakfastMenuView/BreakfastMenuView'
+export { CategoryMenuView } from './CategoryMenuView/CategoryMenuView'
+export { CustomMenuBuilder } from './CustomMenuBuilder/CustomMenuBuilder'

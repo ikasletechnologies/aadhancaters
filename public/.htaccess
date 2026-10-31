@@ -1,0 +1,121 @@
+# ====================================================================
+# Aadhan Caterers - Apache Server Configuration (.htaccess)
+# Technical SEO, Security, Performance & Error Handling
+# ====================================================================
+
+# 1. PREVENT DIRECTORY LISTING
+Options -Indexes -MultiViews
+
+# 2. DEFAULT CHARSET
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 3. HTTP -> HTTPS PERMANENT REDIRECT (301)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http
+  RewriteRule ^(.*)$ https://aadhancaterers.com/$1 [R=301,L]
+
+  # 4. WWW -> NON-WWW PERMANENT REDIRECT (301)
+  RewriteCond %{HTTP_HOST} ^www\.aadhancaterers\.com$ [NC]
+  RewriteRule ^(.*)$ https://aadhancaterers.com/$1 [R=301,L]
+
+  # 5. TRAILING SLASH REMOVAL FOR CLEAN URLS (EXCEPT ROOT & REAL DIRS)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} (.+)/$
+  RewriteRule ^ %1 [R=301,L]
+
+  # 6. LEGACY / MIGRATED 301 REDIRECTS
+  RewriteRule ^privacy/?$ /privacy-policy [R=301,L]
+
+  # 7. BLOCK SENSITIVE & HIDDEN FILES (.env, .git, config, backups)
+  RewriteRule (^|/)\.(?!well-known) - [F]
+  RewriteRule \.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist|ts|tsx)$ - [F]
+
+  # 8. DIRECT STATIC ERROR PAGE HANDLING
+  RewriteRule ^404/?$ /404.html [L]
+  RewriteRule ^403/?$ /403.html [L]
+  RewriteRule ^500/?$ /500.html [L]
+  RewriteRule ^503/?$ /503.html [L]
+
+  # 9. FRONTEND ROUTING FOR VALID PUBLIC SPA PATHS
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^(about|services|menu|contact|faq|terms|privacy-policy)/?$ /index.html [L]
+
+  # All other unrecognized non-file URLs serve 404
+  RewriteRule ^.*$ /404.html [L]
+</IfModule>
+
+# 10. CUSTOM ERROR DOCUMENTS (CORRECT HTTP STATUS CODES)
+ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html
+ErrorDocument 500 /500.html
+ErrorDocument 503 /503.html
+
+# 11. SECURITY HEADERS
+<IfModule mod_headers.c>
+  # Enforce HSTS (1 year)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # Prevent MIME type sniffing
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Clickjacking Protection
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Referrer Policy
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Permissions Policy
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+  # Content Security Policy (compatible with Google Fonts, Lucide, analytics, WhatsApp)
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https:; frame-ancestors 'self';"
+</IfModule>
+
+# 12. GZIP / DEFLATE COMPRESSION
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml font/ttf font/otf font/eot
+</IfModule>
+
+# 13. BROWSER CACHING (EXPIRES & CACHE-CONTROL)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  # HTML & Manifest (revalidate frequently)
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/manifest+json "access plus 1 week"
+
+  # CSS, JavaScript & Fonts
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+
+  # Images & Icons
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Cache Control for static assets with content hash
+  <FilesMatch "\.(css|js|woff2|woff|svg|png|webp|jpg|jpeg|ico)$">
+    Header set Cache-Control "max-age=31536000, public, immutable"
+  </FilesMatch>
+
+  # Cache Control for HTML & XML to prevent stale content
+  <FilesMatch "\.(html|xml|json)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

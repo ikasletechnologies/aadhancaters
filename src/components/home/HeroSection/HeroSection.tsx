@@ -11,7 +11,7 @@ const highlights = [
 export function HeroSection() {
   return (
     <section id="home" className="hero-section">
-      <img className="hero-section__background" src={heroImage} alt="Traditional South Indian feast served on a banana leaf" />
+      <img className="hero-section__background" src={heroImage} alt="Traditional South Indian feast served on a banana leaf" fetchPriority="high" decoding="sync" />
       <div className="hero-section__content">
         <p className="hero-section__eyebrow">Tradition · Taste · Togetherness</p>
         <h1>

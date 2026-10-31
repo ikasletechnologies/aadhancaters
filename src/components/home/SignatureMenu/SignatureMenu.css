@@ -10,11 +10,13 @@
 .signature-menu__button:hover { background: #bd8d19; color: #5e0509; }
 .signature-menu__button svg { width: 17px; }
 .signature-menu__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.menu-card { overflow: hidden; border: 1px solid #d7aa62; border-radius: 13px; background: #fffaf0; color: #251c18; box-shadow: 0 5px 13px rgba(25, 0, 0, .35); transition: transform .2s ease; }
-.menu-card:hover { transform: translateY(-5px); }
-.menu-card__photo { position: relative; height: 158px; background-repeat: no-repeat; background-size: 600% 100%; }
-.menu-card__photo span { position: absolute; top: 9px; right: 8px; padding: 6px 11px; border-radius: 999px; background: linear-gradient(#f8d359, #d79d18); color: #52200c; font-size: 10px; font-weight: 800; box-shadow: 0 2px 5px #34160555; }
-.menu-card__content { min-height: 93px; padding: 11px 14px 14px; }
+.menu-card { overflow: hidden; border: 1px solid #d7aa62; border-radius: 13px; background: #fffaf0; color: #251c18; box-shadow: 0 5px 13px rgba(25, 0, 0, .35); transition: transform .25s ease, box-shadow .25s ease; }
+.menu-card:hover { transform: translateY(-5px); box-shadow: 0 8px 22px rgba(25, 0, 0, .45); }
+.menu-card__photo { position: relative; height: 162px; overflow: hidden; background-color: #1a0204; }
+.menu-card__image { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .4s ease; }
+.menu-card:hover .menu-card__image { transform: scale(1.06); }
+.menu-card__photo span, .menu-card__badge { position: absolute; top: 9px; right: 8px; z-index: 2; padding: 5px 11px; border-radius: 999px; background: linear-gradient(#f8d359, #d79d18); color: #52200c; font-size: 10px; font-weight: 800; letter-spacing: 0.3px; box-shadow: 0 2px 5px rgba(52, 22, 5, 0.4); pointer-events: none; }
+.menu-card__content { min-height: 93px; padding: 12px 14px 14px; }
 .menu-card h3 { margin: 0 0 5px; color: #2d211d; font: 700 16px/1.15 Georgia, serif; }
 .menu-card p { margin: 0; color: #5f554f; font-size: 12px; line-height: 1.35; }
 
@@ -29,6 +31,6 @@
 @media (max-width: 450px) {
   .signature-menu__grid { grid-template-columns: 1fr; }
   .menu-card { display: grid; grid-template-columns: 46% 54%; }
-  .menu-card__photo { height: 140px; }
-  .menu-card__content { padding: 24px 13px; }
+  .menu-card__photo { height: 100%; min-height: 140px; }
+  .menu-card__content { padding: 18px 13px; }
 }

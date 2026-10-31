@@ -8,33 +8,58 @@ import { ServicesPage } from '@/pages/ServicesPage'
 import { MenuPage } from '@/pages/MenuPage'
 import { Seo } from '@/components/common/Seo/Seo'
 import { InformationPage } from '@/pages/InformationPages/InformationPages'
+import { ErrorPage, type ErrorCode } from '@/pages/ErrorPage'
 
-type Page = 'home' | 'about' | 'services' | 'menu' | 'contact' | 'faq' | 'terms' | 'privacy'
+export type Page =
+  | 'home'
+  | 'about'
+  | 'services'
+  | 'menu'
+  | 'contact'
+  | 'faq'
+  | 'terms'
+  | 'privacy'
+  | ErrorCode
+
+function parseRoute(pathname: string, hash: string): Page {
+  const p = pathname.toLowerCase().replace(/\/+$/, '') || '/'
+  const h = hash.toLowerCase()
+
+  if (p === '/contact' || h === '#contact' || h === '#enquiry') return 'contact'
+  if (p === '/services' || h === '#services') return 'services'
+  if (
+    p === '/menu' ||
+    h === '#menu' ||
+    ['/breakfast', '/lunch', '/dinner', '/sweet', '/bakshanam', '/custom'].includes(p) ||
+    ['#breakfast', '#lunch', '#dinner', '#sweet', '#bakshanam', '#custom'].includes(h)
+  )
+    return 'menu'
+  if (p === '/about' || h === '#about') return 'about'
+  if (p === '/faq') return 'faq'
+  if (p === '/terms') return 'terms'
+  if (p === '/privacy-policy' || p === '/privacy') return 'privacy'
+  if (p === '/' || p === '') return 'home'
+
+  if (p === '/404') return '404'
+  if (p === '/403') return '403'
+  if (p === '/500') return '500'
+  if (p === '/503') return '503'
+
+  // Non-existent route renders 404
+  return '404'
+}
 
 export function App() {
   const [page, setPage] = useState<Page>(() => {
     if (typeof window !== 'undefined') {
-      if (window.location.pathname === '/contact' || window.location.hash.toLowerCase() === '#contact') return 'contact'
-      if (window.location.pathname === '/services') return 'services'
-      if (window.location.pathname === '/menu') return 'menu'
-      if (window.location.pathname === '/about' || window.location.hash.toLowerCase() === '#about') return 'about'
-      if (window.location.pathname === '/faq') return 'faq'
-      if (window.location.pathname === '/terms') return 'terms'
-      if (window.location.pathname === '/privacy-policy') return 'privacy'
+      return parseRoute(window.location.pathname, window.location.hash)
     }
     return 'home'
   })
 
   useEffect(() => {
     const handleLocationChange = () => {
-      if (window.location.pathname === '/contact' || window.location.hash.toLowerCase() === '#contact') setPage('contact')
-      else if (window.location.pathname === '/services') setPage('services')
-      else if (window.location.pathname === '/menu') setPage('menu')
-      else if (window.location.pathname === '/about' || window.location.hash.toLowerCase() === '#about') setPage('about')
-      else if (window.location.pathname === '/faq') setPage('faq')
-      else if (window.location.pathname === '/terms') setPage('terms')
-      else if (window.location.pathname === '/privacy-policy') setPage('privacy')
-      else setPage('home')
+      setPage(parseRoute(window.location.pathname, window.location.hash))
     }
 
     window.addEventListener('hashchange', handleLocationChange)
@@ -91,6 +116,12 @@ export function App() {
     return () => observer.disconnect()
   }, [page])
 
+  const handleNavigateHome = () => {
+    window.history.pushState(null, '', '/')
+    setPage('home')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <div className="min-h-screen bg-[#fffaf2]">
       <Seo page={page} />
@@ -106,6 +137,8 @@ export function App() {
           <MenuPage />
         ) : page === 'faq' || page === 'terms' || page === 'privacy' ? (
           <InformationPage kind={page} />
+        ) : page === '404' || page === '403' || page === '500' || page === '503' ? (
+          <ErrorPage code={page} onNavigateHome={handleNavigateHome} />
         ) : (
           <>
             <HeroSection />

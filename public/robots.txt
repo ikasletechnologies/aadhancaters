@@ -1,4 +1,24 @@
+# robots.txt for https://aadhancaterers.com/
 User-agent: *
 Allow: /
+Allow: /about
+Allow: /services
+Allow: /menu
+Allow: /contact
+Allow: /faq
+Allow: /terms
+Allow: /privacy-policy
 
+# Disallow system and error pages
+Disallow: /404
+Disallow: /403
+Disallow: /500
+Disallow: /503
+Disallow: /*.json$
+Disallow: /api/
+
+# Host directive
+Host: https://aadhancaterers.com
+
+# XML Sitemaps
 Sitemap: https://aadhancaterers.com/sitemap.xml

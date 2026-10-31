@@ -18,7 +18,7 @@ export function HomeCTA() {
       </div>
 
       <div className="home-cta__visual" aria-hidden="true">
-        <img src={heroImage} alt="" />
+        <img src={heroImage} alt="" loading="lazy" decoding="async" />
       </div>
 
       <div className="home-cta__panel">

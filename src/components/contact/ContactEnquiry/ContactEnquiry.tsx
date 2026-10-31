@@ -1,4 +1,4 @@
-﻿import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { CalendarDays, ChevronRight, Leaf, Mail, MapPin, MessageCircle, Phone, UserRound, UsersRound } from 'lucide-react'
 import './ContactEnquiry.css'
 
@@ -48,7 +48,7 @@ export function ContactEnquiry() {
       `Additional Message: ${additionalMessage || 'None'}`,
     ].join('\n')
 
-    window.open(`https://wa.me/919043000223?text=${encodeURIComponent(whatsappMessage)}`, '_blank', 'noopener,noreferrer')
+    window.open(`https://wa.me/919344667423?text=${encodeURIComponent(whatsappMessage)}`, '_blank', 'noopener,noreferrer')
   }
 
   return <section id='enquiry' className='contact-enquiry' aria-labelledby='enquiry-title'>
@@ -66,8 +66,40 @@ export function ContactEnquiry() {
           <label className='enquiry-form__wide'>Additional Message (Optional)<span className='enquiry-form__message'><MessageCircle/><textarea name='message' placeholder='Tell us more about your requirements...'/></span></label>
           <button className='enquiry-form__submit' type='submit'>Send Enquiry <ChevronRight/></button>
         </form>
-        <div className='contact-enquiry__aside'><article className='contact-card'><h3>Contact Information <Leaf aria-hidden='true'/></h3><p>Weâ€™re here to help you plan a memorable experience.<br/>Reach us through any of the following channels.</p><div className='contact-card__item'><i><Phone/></i><div><strong>+91 90430 00223</strong><span>Call us anytime between 9 AM â€“ 9 PM</span></div></div><div className='contact-card__item'><i><Mail/></i><div><strong>info@aadhancaterers.in</strong><span>Send us your queries anytime</span></div></div><div className='contact-card__item'><i><MapPin/></i><div><strong>Coimbatore, Tamil Nadu, India</strong><span>We cater across Coimbatore and nearby locations</span></div></div></article>
-          <div className='contact-map'><iframe title='Aadhan Caterers location' loading='lazy' allowFullScreen referrerPolicy='strict-origin-when-cross-origin' src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d244.7665114032857!2d76.95671528577805!3d11.018794741002859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8591048828b5b%3A0x7c44ccb03d88fb56!2sAadhan%20Caterers!5e0!3m2!1sen!2sin!4v1792155403413!5m2!1sen!2sin'/><div className='contact-map__label'><strong>Aadhan Caterers</strong><span>Coimbatore, Tamil Nadu, India</span><a href='https://maps.google.com/?q=Coimbatore,Tamil+Nadu' target='_blank' rel='noreferrer'>View larger map</a></div></div>
+        <div className='contact-enquiry__aside'>
+          <article className='contact-card'>
+            <h3>Contact Information <Leaf aria-hidden='true'/></h3>
+            <p>We're here to help you plan a memorable experience.<br/>Reach us through any of the following channels.</p>
+            <div className='contact-card__item'>
+              <i><Phone/></i>
+              <div>
+                <strong><a href='tel:+919344667423' style={{ color: 'inherit', textDecoration: 'none' }}>+91 93446 67423</a></strong>
+                <span>Call us anytime between 9 AM – 9 PM</span>
+              </div>
+            </div>
+            <div className='contact-card__item'>
+              <i><Mail/></i>
+              <div>
+                <strong>info@aadhancaterers.in</strong>
+                <span>Send us your queries anytime</span>
+              </div>
+            </div>
+            <div className='contact-card__item'>
+              <i><MapPin/></i>
+              <div>
+                <strong>Dr Rajendra Prasad Rd, Varuthiangara Palayam, Seth Narang Das Layout, Tatabad, Coimbatore, Tamil Nadu 641012</strong>
+                <span>We cater across Coimbatore and nearby locations</span>
+              </div>
+            </div>
+          </article>
+          <div className='contact-map'>
+            <iframe title='Aadhan Caterers location' loading='lazy' allowFullScreen referrerPolicy='strict-origin-when-cross-origin' src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d244.7665114032857!2d76.95671528577805!3d11.018794741002859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8591048828b5b%3A0x7c44ccb03d88fb56!2sAadhan%20Caterers!5e0!3m2!1sen!2sin!4v1792155403413!5m2!1sen!2sin'/>
+            <div className='contact-map__label'>
+              <strong>Aadhan Caterers</strong>
+              <span>Dr Rajendra Prasad Rd, Tatabad, Coimbatore - 641012</span>
+              <a href='https://maps.google.com/?q=Dr+Rajendra+Prasad+Rd,+Varuthiangara+Palayam,+Seth+Narang+Das+Layout,+Tatabad,+Coimbatore,+Tamil+Nadu+641012' target='_blank' rel='noreferrer'>View larger map</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
