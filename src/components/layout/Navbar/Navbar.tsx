@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react'
-import { ArrowRight, CalendarDays, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, CalendarDays, Menu, X } from 'lucide-react'
 import logo from '@/assets/images/aadhan-logo.svg'
 
 const navigation = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
-  { label: 'Services', href: '/services', hasDropdown: true },
+  { label: 'Services', href: '/services' },
   { label: 'Menu', href: '/menu' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
@@ -117,7 +117,6 @@ export const Navbar: React.FC<NavbarProps> = ({ isOverlay = false }) => {
               onClick={(e) => handleNavClick(e, item.href, item.label)}
             >
               <span>{item.label}</span>
-              {item.hasDropdown && <ChevronDown className="aadhan-nav__chevron" aria-hidden="true" />}
             </a>
           ))}
         </nav>

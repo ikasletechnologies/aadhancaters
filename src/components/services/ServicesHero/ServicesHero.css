@@ -260,6 +260,18 @@
   white-space: nowrap;
 }
 
+.services-hero__eyebrow-home-link {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.services-hero__eyebrow-home-link:hover,
+.services-hero__eyebrow-home-link:focus-visible {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
 /* Main Italic Serif Two-Line Heading (Overrides globals.css h1 !important) */
 .services-hero .services-hero__title {
   margin: 0 0 clamp(16px, 1.5vw, 22px);

@@ -289,13 +289,6 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
   white-space: nowrap;
 }
 
-.aadhan-nav__chevron {
-  width: 14px;
-  height: 14px;
-  stroke-width: 2;
-  opacity: 0.8;
-}
-
 .aadhan-nav__link:hover {
   color: #7c0e15;
 }

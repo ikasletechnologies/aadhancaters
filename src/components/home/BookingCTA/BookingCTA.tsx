@@ -6,6 +6,8 @@ export interface BookingCTAProps {
   href?: string
   onBookClick?: (event: MouseEvent<HTMLAnchorElement>) => void
   className?: string
+  imageSrc?: string
+  imageAlt?: string
 }
 
 const MANDALA_PETALS_INNER = Array.from({ length: 12 }, (_, idx) => idx * 30)
@@ -59,6 +61,8 @@ export function BookingCTA({
   href = '/contact#enquiry',
   onBookClick,
   className = '',
+  imageSrc = '/images/elements/cta-leaf-sweets.png',
+  imageAlt = 'Traditional South Indian sweets and bananas served on a fresh banana leaf',
 }: BookingCTAProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [prefersReduced] = useState(() => {
@@ -160,8 +164,8 @@ export function BookingCTA({
           <div className="booking-cta__visual" aria-hidden="true">
             <div className="booking-cta__visual-float">
               <img
-                src="/images/elements/cta-leaf-sweets.png"
-                alt="Traditional South Indian sweets and bananas served on a fresh banana leaf"
+                src={imageSrc}
+                alt={imageAlt}
                 className="booking-cta__food-img"
                 loading="lazy"
                 decoding="async"

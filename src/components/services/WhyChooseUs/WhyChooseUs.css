@@ -68,7 +68,7 @@
   font-style: italic;
   font-weight: 700 !important;
   font-size: clamp(48px, 3.65vw, 56px);
-  line-height: 1.1;
+  line-height: 1.22;
   color: #800009;
   text-align: left;
 }
@@ -76,7 +76,7 @@
 .services-why__line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 3px;
+  padding-bottom: 8px;
 }
 
 .services-why__line {

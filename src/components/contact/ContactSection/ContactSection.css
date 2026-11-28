@@ -6,6 +6,7 @@
 .cs-section {
   position: relative;
   width: 100%;
+  scroll-margin-top: 96px;
   background-color: #FCF3E7;
   background-image:
     linear-gradient(180deg, #FDF6EB 0%, #FCF5EB 56px, #FCF3E7 100%),

@@ -69,7 +69,7 @@ export const EnquiryForm: React.FC = () => {
 
     if (!cleanEmail) {
       nextErrors.email = 'Please enter your email address.'
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(cleanEmail)) {
       nextErrors.email = 'Enter a valid email address.'
     }
 

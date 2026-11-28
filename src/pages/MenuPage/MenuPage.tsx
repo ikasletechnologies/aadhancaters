@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { TraditionalMenuHero } from '@/components/menu'
+import { BookingCTA } from '@/components/home'
 
 const VALID_CATEGORIES = ['breakfast', 'lunch', 'dinner', 'sweet', 'bakshanam', 'custom']
 
@@ -44,9 +45,12 @@ export function MenuPage() {
   }
 
   return (
-    <TraditionalMenuHero
-      activeCategory={activeCategory}
-      onCategorySelect={handleSelectCategory}
-    />
+    <>
+      <TraditionalMenuHero
+        activeCategory={activeCategory}
+        onCategorySelect={handleSelectCategory}
+      />
+      <BookingCTA />
+    </>
   )
 }

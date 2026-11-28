@@ -1,10 +1,11 @@
 import {
   HowWeServe,
-  ServicesBookingCTA,
   ServicesHero,
   WhatWeOffer,
   WhyChooseUs,
 } from '@/components/services'
+import { BookingCTA } from '@/components/home'
+
 export function ServicesPage() {
   return (
     <>
@@ -12,7 +13,7 @@ export function ServicesPage() {
       <WhatWeOffer />
       <WhyChooseUs />
       <HowWeServe />
-      <ServicesBookingCTA />
+      <BookingCTA />
     </>
   )
 }

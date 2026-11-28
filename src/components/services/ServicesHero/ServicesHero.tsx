@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { CinematicSteam } from './CinematicSteam'
 import { GoldenWave, ServicesHeroTopWave } from './GoldenWave'
 import {
@@ -45,7 +45,7 @@ function ServicesMandalaWatermark() {
 }
 
 export interface ServicesHeroProps {
-  eyebrow?: string
+  eyebrow?: ReactNode
   headingLineOne?: string
   headingLineTwo?: string
   description?: string

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { Mail, MapPin, Phone } from 'lucide-react'
-import logo from '@/assets/images/aadhan-logo.svg'
 import './Footer.css'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -197,7 +196,7 @@ export function Footer() {
               aria-label="Aadhan Caterers home"
               onClick={(e) => handleRouteClick(e, '/')}
             >
-              <img src={logo} alt="Aadhan Caterers" className="site-footer__logo-img" />
+              <img src="/footerlogo.png" alt="Aadhan Caterers" className="site-footer__logo-img" />
             </a>
 
             <p className="site-footer__description">

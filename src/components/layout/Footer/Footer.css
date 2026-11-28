@@ -123,8 +123,6 @@
   width: 180px;
   max-width: 100%;
   height: auto;
-  /* Render the original logo asset in crisp pure white on the maroon backdrop */
-  filter: brightness(0) invert(1);
 }
 
 .site-footer .site-footer__description {

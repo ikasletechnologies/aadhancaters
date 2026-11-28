@@ -120,12 +120,10 @@
 }
 
 .booking-cta__food-img {
-  position: absolute;
-  left: clamp(-24px, -1.4vw, -8px);
-  top: 50%;
-  transform: translateY(-51%);
+  position: static;
+  margin-left: clamp(-24px, -1.4vw, -8px);
   width: clamp(325px, 32vw, 468px);
-  max-width: none;
+  max-width: 100%;
   height: auto;
   display: block;
   filter: drop-shadow(0 12px 22px rgba(28, 2, 4, 0.36));
@@ -272,7 +270,7 @@
   }
 
   .booking-cta__food-img {
-    left: -22px;
+    margin-left: -22px;
     width: clamp(275px, 32.5vw, 370px);
   }
 
@@ -322,8 +320,6 @@
   }
 
   .booking-cta__food-img {
-    position: static;
-    transform: none;
     width: min(310px, 78vw);
     margin: -48px auto -6px;
   }
