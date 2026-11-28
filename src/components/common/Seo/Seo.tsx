@@ -21,6 +21,11 @@ const seo = {
     description:
       'Explore 90+ authentic South Indian dishes including breakfast, traditional meals, biryani, sweets, beverages and live counters.',
   },
+  gallery: {
+    title: 'Our Gallery | Aadhan Caterers Coimbatore',
+    description:
+      'A glimpse of our South Indian catering events, traditional banana leaf menus, buffet setups and happy celebrations.',
+  },
   contact: {
     title: 'Contact Aadhan Caterers | Book Catering in Coimbatore',
     description:

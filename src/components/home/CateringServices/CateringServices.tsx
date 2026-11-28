@@ -1,44 +1,147 @@
-import { ArrowRight, BriefcaseBusiness, CakeSlice, HeartHandshake, House, Leaf, Trees } from 'lucide-react'
-import servicesImage from '@/assets/images/catering-services.png'
+import { useEffect, useRef, useState } from 'react'
+import { cateringServicesData } from './cateringServicesData'
+import { ServiceCard } from './ServiceCard'
 import './CateringServices.css'
 
-const services = [
-  { title: 'Wedding Catering', description: 'Traditional elegance with authentic flavors for your big day.', icon: HeartHandshake },
-  { title: 'Corporate Events', description: 'Impress your guests with exceptional catering experiences.', icon: BriefcaseBusiness },
-  { title: 'Birthday Parties', description: 'Delicious menus for memorable celebrations.', icon: CakeSlice },
-  { title: 'Housewarming', description: 'Auspicious meals to make your new beginning special.', icon: House },
-  { title: 'Outdoor Events', description: 'Flawless catering for events at any location.', icon: Trees },
-  { title: 'Traditional South Indian Feasts', description: 'Authentic, traditional menus for a true cultural experience.', icon: Leaf },
-]
-
 export function CateringServices() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches)
+    }
+
+    mediaQuery.addEventListener('change', handleMotionPreferenceChange)
+    return () => mediaQuery.removeEventListener('change', handleMotionPreferenceChange)
+  }, [])
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      section.classList.remove('catering-services--animate')
+      section.classList.add('catering-services--revealed')
+      return
+    }
+
+    const rect = section.getBoundingClientRect()
+    const isAlreadyInView = rect.top < window.innerHeight * 0.92 && rect.bottom > 0
+
+    section.classList.add('catering-services--animate')
+    section.classList.remove('catering-services--revealed')
+
+    if (isAlreadyInView) {
+      let innerFrame = 0
+      const outerFrame = window.requestAnimationFrame(() => {
+        innerFrame = window.requestAnimationFrame(() => {
+          section.classList.add('catering-services--revealed')
+        })
+      })
+      return () => {
+        window.cancelAnimationFrame(outerFrame)
+        window.cancelAnimationFrame(innerFrame)
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            section.classList.add('catering-services--revealed')
+            observer.disconnect()
+            break
+          }
+        }
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -60px 0px' }
+    )
+
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [prefersReducedMotion])
+
   return (
-    <section id="services" className="catering-services">
-      <div className="catering-services__ornament catering-services__ornament--left" aria-hidden="true">❧</div>
-      <div className="catering-services__ornament catering-services__ornament--right" aria-hidden="true">❧</div>
-      <div className="catering-services__inner">
-        <h2>Our Catering Services</h2>
-        <span className="catering-services__flourish" aria-hidden="true">◆</span>
-        <p className="catering-services__intro">From intimate gatherings to grand celebrations, we bring the authentic taste of South India to your special moments.</p>
+    <section
+      ref={sectionRef}
+      id="services"
+      className={`catering-services ${prefersReducedMotion ? 'is-reduced-motion' : ''}`}
+      aria-labelledby="catering-services-heading"
+    >
+      {/* Subtle culinary cloche & chef sketch watermark */}
+      <img
+        className="catering-services__sketch"
+        src="/images/elements/cf2.jpg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+      {/* Top-left organic orange-to-gold corner curve */}
+      <svg
+        className="catering-services__corner catering-services__corner--top-left"
+        viewBox="0 0 260 150"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient id="cateringRibbonTopLeft" x1="0" y1="130" x2="210" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FF5900" />
+            <stop offset="55%" stopColor="#FF7A00" />
+            <stop offset="100%" stopColor="#FFA500" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 0 112 C 42 54, 110 18, 226 0 L 182 0 C 90 16, 36 42, 0 68 Z"
+          fill="url(#cateringRibbonTopLeft)"
+        />
+      </svg>
+
+      {/* Bottom-right organic orange-to-gold corner curve */}
+      <svg
+        className="catering-services__corner catering-services__corner--bottom-right"
+        viewBox="0 0 260 150"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient id="cateringRibbonBottomRight" x1="260" y1="20" x2="40" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FF5900" />
+            <stop offset="55%" stopColor="#FF7A00" />
+            <stop offset="100%" stopColor="#FFA500" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 260 38 C 218 96, 150 132, 34 150 L 78 150 C 170 134, 224 108, 260 82 Z"
+          fill="url(#cateringRibbonBottomRight)"
+        />
+      </svg>
+
+      <div className="catering-services__container">
+        <header className="catering-services__header">
+          <div className="catering-services__heading-row">
+            <span className="catering-services__line" aria-hidden="true" />
+            <h2 id="catering-services-heading" className="catering-services__title">
+              <span className="catering-services__title-primary">Our Catering</span>{' '}
+              <span className="catering-services__title-accent">Services</span>
+            </h2>
+            <span className="catering-services__line" aria-hidden="true" />
+          </div>
+
+          <p className="catering-services__subtitle">
+            Delicious catering solutions for every special occasion
+          </p>
+        </header>
 
         <div className="catering-services__grid">
-          {services.map(({ title, description, icon: Icon }, index) => (
-            <article className="service-card" key={title}>
-              <div
-                className="service-card__photo"
-                style={{ backgroundImage: `url(${servicesImage})`, backgroundPosition: `${index * 20}% center` }}
-                role="img"
-                aria-label={title}
-              />
-              <div className="service-card__body">
-                <div className="service-card__icon"><Icon aria-hidden="true" /></div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <a href="/contact#enquiry" aria-label={`Enquire about ${title}`}>
-                  <ArrowRight aria-hidden="true" />
-                </a>
-              </div>
-            </article>
+          {cateringServicesData.map((service, index) => (
+            <ServiceCard key={service.id} service={service} index={index} />
           ))}
         </div>
       </div>

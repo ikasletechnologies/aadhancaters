@@ -1,0 +1,469 @@
+/* ==========================================================================
+   ParchmentMenuSidebar — Traditional South Indian Royal Scroll Navigation
+   Matches aged parchment aesthetics, wooden handle rollers, Cormorant Garamond
+   italic heading, symmetrical lotus divider, 6 interactive categories with
+   smooth active indicator & scrubbed scroll-triggered unrolling reveal.
+   ========================================================================== */
+
+.parchment-sidebar {
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+  min-height: 604px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  user-select: none;
+  --top-roller-h: 50px;
+  --scroll-progress: 1;
+  --head-p: 1;
+  --div-p: 1;
+  --filigree-p: 1;
+  --parchment-active-opacity: 1;
+  --item-p-0: 1;
+  --item-p-1: 1;
+  --item-p-2: 1;
+  --item-p-3: 1;
+  --item-p-4: 1;
+  --item-p-5: 1;
+  --roller-sheen-pos: 50%;
+}
+
+.parchment-sidebar__stage {
+  position: relative;
+  width: 100%;
+  padding-bottom: 54px;
+}
+
+/* Cylindrical Parchment Rollers (Top fixed & Bottom scrubbing downward) */
+.parchment-roller {
+  position: relative;
+  width: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.parchment-roller--bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--top-roller-h, 50px) - 13px);
+  will-change: transform;
+  transform: translate3d(0, 524px, 0);
+}
+
+.parchment-roller__inner {
+  position: relative;
+  width: 100%;
+}
+
+.parchment-roller__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(72, 34, 8, 0.24));
+}
+
+.parchment-roller--bottom .parchment-roller__img {
+  filter: drop-shadow(0 12px 18px rgba(72, 34, 8, 0.28));
+}
+
+/* Moving golden sheen on bottom roller simulating unrolling paper grain */
+.parchment-roller__sheen {
+  position: absolute;
+  top: 14%;
+  bottom: 24%;
+  left: 10%;
+  right: 10%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 211, 138, 0) 0%,
+    rgba(255, 211, 138, 0.28) var(--roller-sheen-pos, 50%),
+    rgba(183, 106, 32, 0.08) 100%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Antique Parchment Paper Sheet (clipped without stretching grain) */
+.parchment-paper {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  min-height: 516px;
+  margin-top: -5px;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.parchment-paper__texture-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.parchment-paper__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: drop-shadow(0 10px 22px rgba(96, 48, 13, 0.16));
+}
+
+/* Dynamic cast shadows beneath top roller and above bottom roller */
+.parchment-paper__top-shadow {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 20px;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(132, 74, 24, 0.3) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  pointer-events: none;
+}
+
+.parchment-paper__bottom-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 20px;
+  z-index: 2;
+  background: linear-gradient(0deg, rgba(132, 74, 24, 0.28) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  opacity: var(--scroll-progress, 1);
+  pointer-events: none;
+}
+
+/* Paper Interior Content */
+.parchment-paper__content {
+  position: relative;
+  z-index: 3;
+  padding: 24px 48px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+/* Heading: "Our Menus" */
+.parchment-sidebar .parchment-sidebar__heading {
+  margin: 0 0 14px !important;
+  text-align: center !important;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: 35px !important;
+  line-height: 1.12 !important;
+  color: #800009 !important;
+  text-shadow: none !important;
+}
+
+.parchment-sidebar__heading-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 2px 6px;
+}
+
+.parchment-sidebar__heading-text {
+  display: inline-block;
+  opacity: var(--head-p, 1);
+  transform: translate3d(0, calc((1 - var(--head-p, 1)) * -12px), 0);
+  will-change: transform, opacity;
+}
+
+/* Golden-Orange Floral Ornamental Divider */
+.parchment-ornamental-divider {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.parchment-ornamental-divider__svg {
+  display: block;
+  width: 100%;
+  max-width: 244px;
+  height: 28px;
+  overflow: visible;
+}
+
+.parchment-divider-stroke,
+.parchment-divider-floral {
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc((1 - var(--div-p, 1)) * 100);
+}
+
+/* Navigation Stack + Sliding Maroon Indicator */
+.parchment-sidebar__nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.parchment-active-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b50816 0%, #780008 100%);
+  box-shadow: 0 6px 16px rgba(120, 0, 8, 0.28);
+  pointer-events: none;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.24s ease,
+    opacity 0.25s ease;
+  will-change: transform;
+}
+
+/* Individual Menu Items */
+.parchment-sidebar .parchment-nav-item {
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 52px !important;
+  padding: 0 18px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #650008 !important;
+  font-family: 'Cormorant Garamond', 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.1px !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  gap: 13px !important;
+  transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease !important;
+}
+
+.parchment-nav-item:nth-of-type(1) {
+  opacity: var(--item-p-0, 1);
+  transform: translate3d(0, calc((1 - var(--item-p-0, 1)) * -12px), 0);
+}
+.parchment-nav-item:nth-of-type(2) {
+  opacity: var(--item-p-1, 1);
+  transform: translate3d(0, calc((1 - var(--item-p-1, 1)) * -12px), 0);
+}
+.parchment-nav-item:nth-of-type(3) {
+  opacity: var(--item-p-2, 1);
+  transform: translate3d(0, calc((1 - var(--item-p-2, 1)) * -12px), 0);
+}
+.parchment-nav-item:nth-of-type(4) {
+  opacity: var(--item-p-3, 1);
+  transform: translate3d(0, calc((1 - var(--item-p-3, 1)) * -12px), 0);
+}
+.parchment-nav-item:nth-of-type(5) {
+  opacity: var(--item-p-4, 1);
+  transform: translate3d(0, calc((1 - var(--item-p-4, 1)) * -12px), 0);
+}
+.parchment-nav-item:nth-of-type(6) {
+  opacity: var(--item-p-5, 1);
+  transform: translate3d(0, calc((1 - var(--item-p-5, 1)) * -12px), 0);
+}
+
+.parchment-nav-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.parchment-nav-icon {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+
+.parchment-icon-main {
+  stroke: #800009;
+  transition: stroke 0.28s ease;
+}
+
+.parchment-icon-accent {
+  stroke: #d97706;
+  transition: stroke 0.28s ease;
+}
+
+.parchment-icon-dot {
+  stroke: #800009;
+  fill: #fff0d0;
+  transition: stroke 0.28s ease, fill 0.28s ease;
+}
+
+.parchment-nav-item__label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.parchment-nav-item__chevron {
+  flex-shrink: 0;
+  color: #800009;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
+}
+
+/* Inactive Hover State */
+.parchment-sidebar .parchment-nav-item:not(.is-active):hover,
+.parchment-sidebar .parchment-nav-item:not(.is-active):focus-visible {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #800009 !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+.parchment-sidebar .parchment-nav-item:not(.is-active):hover .parchment-nav-item__chevron,
+.parchment-sidebar .parchment-nav-item:not(.is-active):focus-visible .parchment-nav-item__chevron {
+  transform: translateX(4px);
+}
+
+.parchment-sidebar .parchment-nav-item:not(.is-active):hover .parchment-nav-item__icon,
+.parchment-sidebar .parchment-nav-item:not(.is-active):focus-visible .parchment-nav-item__icon {
+  transform: translateY(-2px);
+}
+
+.parchment-sidebar .parchment-nav-item:focus-visible {
+  outline: 2.5px solid #f59e0b !important;
+  outline-offset: 2px !important;
+}
+
+/* Active Menu Item (Warm Ivory over Sliding Maroon Pill) */
+.parchment-sidebar .parchment-nav-item.is-active {
+  color: #fff8ef !important;
+}
+
+.parchment-nav-item.is-active .parchment-icon-main,
+.parchment-nav-item.is-active .parchment-icon-accent {
+  stroke: #fff8ef;
+}
+
+.parchment-nav-item.is-active .parchment-icon-dot {
+  stroke: #fff8ef;
+  fill: #9b0612;
+}
+
+.parchment-nav-item.is-active .parchment-nav-item__chevron {
+  color: #fff8ef;
+}
+
+/* Subtle active hover brightening */
+.parchment-sidebar .parchment-nav-item.is-active:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+.parchment-sidebar .parchment-nav-item.is-active:hover .parchment-nav-item__chevron {
+  transform: translateX(3px);
+}
+
+/* Golden Filigree Bottom Border Pattern */
+.parchment-bottom-filigree {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  opacity: var(--filigree-p, 1);
+  transform: translateY(calc((1 - var(--filigree-p, 1)) * 6px));
+}
+
+.parchment-bottom-filigree__svg {
+  display: block;
+  width: 100%;
+  max-width: 262px;
+  height: 26px;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+/* Tablet Landscape / Compact Desktop (<= 1180px) */
+@media (max-width: 1180px) {
+  .parchment-sidebar {
+    width: 326px;
+    min-height: 564px;
+  }
+
+  .parchment-paper {
+    min-height: 484px;
+  }
+
+  .parchment-paper__content {
+    padding: 22px 42px 30px;
+  }
+
+  .parchment-sidebar .parchment-sidebar__heading {
+    font-size: 32px !important;
+  }
+
+  .parchment-sidebar .parchment-nav-item {
+    height: 48px !important;
+    font-size: 18.5px !important;
+    padding: 0 14px !important;
+    gap: 11px !important;
+  }
+
+  .parchment-nav-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Tablet Portrait & Mobile Centered Stack (<= 960px) */
+@media (max-width: 960px) {
+  .parchment-sidebar {
+    width: min(92vw, 376px);
+    margin: 0 auto;
+  }
+}
+
+/* Small Mobile (<= 420px) */
+@media (max-width: 420px) {
+  .parchment-sidebar {
+    width: 94vw;
+    max-width: 364px;
+    min-height: 556px;
+  }
+
+  .parchment-paper__content {
+    padding: 20px 38px 28px;
+  }
+
+  .parchment-sidebar .parchment-sidebar__heading {
+    font-size: 31px !important;
+  }
+
+  .parchment-sidebar .parchment-nav-item {
+    height: 48px !important;
+    font-size: 18px !important;
+    padding: 0 14px !important;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .parchment-paper {
+    clip-path: none !important;
+  }
+
+  .parchment-active-indicator,
+  .parchment-nav-item,
+  .parchment-nav-item__chevron,
+  .parchment-nav-item__icon {
+    transition: none !important;
+  }
+}
+

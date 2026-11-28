@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
-import { CateringServices, HeroSection, HomeCTA, SignatureMenu, WhyChooseUs } from '@/components/home'
+import { AboutSection, BookingCTA, CateringServices, EventGallery, HeroSection, HowItWorks, SignatureMenu, Testimonials } from '@/components/home'
 import { AboutPage } from '@/pages/AboutPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { ServicesPage } from '@/pages/ServicesPage'
 import { MenuPage } from '@/pages/MenuPage'
+import { GalleryPage } from '@/pages/GalleryPage'
 import { Seo } from '@/components/common/Seo/Seo'
 import { InformationPage } from '@/pages/InformationPages/InformationPages'
 import { ErrorPage, type ErrorCode } from '@/pages/ErrorPage'
@@ -15,6 +16,7 @@ export type Page =
   | 'about'
   | 'services'
   | 'menu'
+  | 'gallery'
   | 'contact'
   | 'faq'
   | 'terms'
@@ -27,6 +29,7 @@ function parseRoute(pathname: string, hash: string): Page {
 
   if (p === '/contact' || h === '#contact' || h === '#enquiry') return 'contact'
   if (p === '/services' || h === '#services') return 'services'
+  if (p === '/gallery' || h === '#gallery') return 'gallery'
   if (
     p === '/menu' ||
     h === '#menu' ||
@@ -122,10 +125,12 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const hasHeroOverlay = page === 'home'
+
   return (
-    <div className="min-h-screen bg-[#fffaf2]">
+    <div className="min-h-screen bg-[#fdf6eb]">
       <Seo page={page} />
-      <Navbar />
+      <Navbar isOverlay={hasHeroOverlay} />
       <main aria-label="Aadhan website content">
         {page === 'about' ? (
           <AboutPage />
@@ -135,6 +140,8 @@ export function App() {
           <ServicesPage />
         ) : page === 'menu' ? (
           <MenuPage />
+        ) : page === 'gallery' ? (
+          <GalleryPage />
         ) : page === 'faq' || page === 'terms' || page === 'privacy' ? (
           <InformationPage kind={page} />
         ) : page === '404' || page === '403' || page === '500' || page === '503' ? (
@@ -143,9 +150,12 @@ export function App() {
           <>
             <HeroSection />
             <CateringServices />
+            <AboutSection />
             <SignatureMenu />
-            <WhyChooseUs />
-            <HomeCTA />
+            <EventGallery />
+            <HowItWorks />
+            <Testimonials />
+            <BookingCTA />
           </>
         )}
       </main>

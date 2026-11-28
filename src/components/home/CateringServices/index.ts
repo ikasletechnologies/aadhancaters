@@ -1,1 +1,5 @@
 export { CateringServices } from './CateringServices'
+export { ServiceCard } from './ServiceCard'
+export { OrnamentalCardFrame } from './OrnamentalCardFrame'
+export { cateringServicesData } from './cateringServicesData'
+export type { CateringServiceItem, ServiceIconType } from './cateringServicesData'

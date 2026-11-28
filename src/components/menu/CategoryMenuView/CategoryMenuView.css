@@ -2,14 +2,14 @@
 
 .category-view-section {
   position: relative;
-  background-image: url('/images/menu/menuubg.webp');
-  background-color: #fff9ee;
-  background-size: cover;
-  background-repeat: repeat-y;
-  background-position: center top;
+  background-color: #FCF3E7;
+  background-image:
+    linear-gradient(180deg, #FDF6EB 0%, #FCF5EB 56px, #FCF3E7 100%),
+    radial-gradient(ellipse 74% 58% at 50% 42%, rgba(255, 250, 242, 0.72) 0%, rgba(252, 243, 231, 0) 100%);
+  width: 100%;
+  min-height: 520px;
   padding: 6px 24px 45px;
   margin-top: -30px;
-  min-height: 520px;
   z-index: 10;
 }
 
@@ -603,6 +603,106 @@
 /* Mobile Floating WhatsApp Bar */
 .custom-mobile-whatsapp-bar {
   display: none;
+}
+
+/* Sidebar Split View Adapter & Crossfade / Staggered Content Reveal */
+.category-view-section--sidebar-layout {
+  background: transparent !important;
+  background-image: none !important;
+  margin-top: 0 !important;
+  padding: 6px 0 24px !important;
+  min-height: 540px;
+}
+
+.category-view-section--sidebar-layout .category-heading-wrap {
+  margin-bottom: 18px;
+}
+
+.category-view-section--sidebar-layout .category-content-grid {
+  grid-template-columns: 195px 1fr 245px;
+  gap: 24px;
+}
+
+.category-view-section--sidebar-layout .category-custom-wrap,
+.category-view-section--sidebar-layout .custom-menu-content-grid {
+  grid-template-columns: 220px 1fr 275px;
+  gap: 22px;
+}
+
+.category-panel--animate .category-item-line {
+  animation: categoryDishIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--dish-delay, 0ms);
+}
+
+.category-plate--animate img {
+  animation: categoryPlateFade 0.42s ease-out both;
+}
+
+@keyframes categoryDishIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes categoryPlateFade {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1280px) {
+  .category-view-section--sidebar-layout .category-content-grid {
+    grid-template-columns: 175px 1fr 210px;
+    gap: 18px;
+  }
+
+  .category-view-section--sidebar-layout .custom-menu-content-grid {
+    grid-template-columns: 1fr 265px;
+    gap: 18px;
+  }
+
+  .category-view-section--sidebar-layout .custom-menu-left-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .category-view-section--sidebar-layout .category-content-grid {
+    grid-template-columns: 1fr 210px;
+    gap: 18px;
+  }
+
+  .category-view-section--sidebar-layout .category-nav-pills {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .category-view-section--sidebar-layout .category-content-grid,
+  .category-view-section--sidebar-layout .custom-menu-content-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-panel--animate .category-item-line,
+  .category-plate--animate img {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 1200px) {

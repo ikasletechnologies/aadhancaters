@@ -1,0 +1,436 @@
+/* ==========================================================================
+   Our Journey Section (About Us Page)
+   Warm cream canvas (#FCF5EB / #FFF8EF), centered Cormorant Garamond italic heading
+   with horizontal golden bars, 4 animated statistics with orange outline
+   icons and golden vertical dividers, top-left leaves, top-right mandala,
+   and dual layered cream-gold background waves.
+   ========================================================================== */
+
+.our-journey {
+  --journey-scroll: 0;
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #fff8ef 0%, #fcf5eb 24%, #fcf5eb 100%);
+  padding: clamp(58px, 5vw, 76px) 5% clamp(68px, 5.8vw, 86px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Prevent App.tsx global aadhan-reveal from colliding with local choreography */
+.our-journey.aadhan-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.our-journey__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Decorative Top-Left Green Leaf Branch */
+.our-journey__leaf {
+  position: absolute;
+  top: -20px;
+  left: -10px;
+  width: clamp(118px, 11.4vw, 180px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  filter: drop-shadow(3px 5px 10px rgba(34, 24, 12, 0.22));
+  transform: translate3d(0, calc(var(--journey-scroll) * -14px), 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  will-change: transform, opacity;
+}
+
+/* Decorative Top-Right Golden Mandala */
+.our-journey__mandala {
+  position: absolute;
+  top: clamp(-68px, -4vw, -36px);
+  right: clamp(-68px, -3.8vw, -34px);
+  width: clamp(190px, 19vw, 290px);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+/* Upper & Lower Flowing Cream-Gold Background Waves */
+.our-journey__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.our-journey__wave--upper {
+  top: 20%;
+  height: clamp(140px, 16vw, 235px);
+}
+
+.our-journey__wave--bottom {
+  bottom: -1px;
+  height: clamp(78px, 8.8vw, 138px);
+}
+
+/* Heading & Subtitle */
+.our-journey__header {
+  text-align: center;
+  margin-bottom: clamp(32px, 3.3vw, 48px);
+}
+
+.our-journey__heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.our-journey__heading-line {
+  display: block;
+  width: clamp(54px, 5.8vw, 88px);
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9900 0%, #ffb000 100%);
+  flex-shrink: 0;
+  transform-origin: center;
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    opacity 0.6s ease 0.08s;
+}
+
+/* Explicitly override globals.css heading family/weight defaults */
+.our-journey .our-journey__title {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  font-size: clamp(30px, 3.85vw, 56px);
+  line-height: 1.15;
+  color: #650008;
+  text-align: center;
+  margin: 0;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.our-journey__subtitle {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #171717;
+  text-align: center;
+  margin: clamp(8px, 0.9vw, 14px) auto 0;
+  max-width: 560px;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+/* 4-Column Horizontal Statistics Row */
+.our-journey__stats {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 28px);
+}
+
+/* Vertical Golden Dividers */
+.our-journey__divider {
+  display: block;
+  width: 2px;
+  height: clamp(120px, 10vw, 146px);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 176, 0, 0.45) 0%,
+    #ffb000 50%,
+    rgba(255, 176, 0, 0.45) 100%
+  );
+  transform-origin: center;
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.2s + var(--divider-index, 0) * 0.15s),
+    opacity 0.6s ease calc(0.2s + var(--divider-index, 0) * 0.15s);
+}
+
+/* Individual Statistic Item (cardless, shared background) */
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: 6px 4px;
+  cursor: default;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.18s + var(--stat-index, 0) * 0.15s);
+  will-change: transform, opacity;
+}
+
+.stat-item:hover {
+  transform: translateY(-4px);
+  transition-delay: 0s;
+}
+
+.stat-item__icon {
+  width: clamp(60px, 4.6vw, 68px);
+  height: clamp(60px, 4.6vw, 68px);
+  color: #ff5900;
+  margin-bottom: clamp(10px, 1.1vw, 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(1);
+  transition:
+    color 0.3s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease calc(0.18s + var(--stat-index, 0) * 0.15s);
+}
+
+.stat-item:hover .stat-item__icon {
+  color: #800009;
+  transform: scale(1.08);
+  transition-delay: 0s;
+}
+
+.stat-item__icon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stat-item__stroke {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.2s + var(--stat-index, 0) * 0.15s);
+}
+
+/* Upright Large Bold Maroon Serif Numbers */
+.stat-item__value {
+  margin: 0 0 clamp(6px, 0.7vw, 10px);
+}
+
+.stat-item__counter {
+  display: inline-grid;
+  place-items: center;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: clamp(32px, 3.85vw, 56px);
+  line-height: 1.1;
+  color: #650008;
+}
+
+.stat-item__counter-sizer,
+.stat-item__counter-live {
+  grid-area: 1 / 1;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.stat-item__counter-sizer {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stat-item__label {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(14.5px, 1.35vw, 19px);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #171717;
+  margin: 0;
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.3s + var(--stat-index, 0) * 0.15s),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.3s + var(--stat-index, 0) * 0.15s);
+}
+
+/* ==========================================================================
+   Scroll-Triggered Entrance States
+   ========================================================================== */
+
+.our-journey--animate:not(.our-journey--revealed) .our-journey__leaf {
+  opacity: 0;
+  transform: translate3d(-16px, -16px, 0) scale(0.92);
+}
+
+.our-journey--animate:not(.our-journey--revealed) .our-journey__mandala {
+  opacity: 0;
+}
+
+.our-journey--animate:not(.our-journey--revealed) .our-journey__wave {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.our-journey--animate:not(.our-journey--revealed) .our-journey__heading-line {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.our-journey--animate:not(.our-journey--revealed) .our-journey__title,
+.our-journey--animate:not(.our-journey--revealed) .our-journey__subtitle {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.our-journey--animate:not(.our-journey--revealed) .stat-item {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.our-journey--animate:not(.our-journey--revealed) .stat-item__stroke {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.our-journey--animate.our-journey--revealed .stat-item__stroke {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.our-journey--animate:not(.our-journey--revealed) .stat-item__label {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.our-journey--animate:not(.our-journey--revealed) .our-journey__divider {
+  opacity: 0;
+  transform: scaleY(0);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .our-journey * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.our-journey.is-reduced-motion * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .our-journey {
+    padding: 58px 4.5% 68px;
+  }
+
+  .our-journey .our-journey__title {
+    font-size: clamp(38px, 4.2vw, 44px);
+  }
+
+  .stat-item__icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .stat-item__counter {
+    font-size: clamp(36px, 4vw, 46px);
+  }
+
+  .stat-item__label {
+    font-size: 16px;
+  }
+
+  .our-journey__divider {
+    height: 115px;
+  }
+}
+
+/* Switch to crisp 2x2 grid when 4 columns narrow below 860px */
+@media (max-width: 860px) {
+  .our-journey__divider {
+    display: none;
+  }
+
+  .our-journey__stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .stat-item:nth-of-type(odd) {
+    border-right: 1.5px solid rgba(255, 176, 0, 0.52);
+  }
+
+  .stat-item {
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .our-journey {
+    padding: 48px 5% 58px;
+  }
+
+  .our-journey__leaf {
+    width: 96px;
+    top: -16px;
+    left: -8px;
+  }
+
+  .our-journey__mandala {
+    width: 145px;
+    top: -42px;
+    right: -46px;
+    opacity: 0.48;
+  }
+
+  .our-journey__heading-row {
+    gap: 12px;
+  }
+
+  .our-journey__heading-line {
+    width: clamp(32px, 10vw, 48px);
+    height: 2.5px;
+  }
+
+  .our-journey .our-journey__title {
+    font-size: clamp(30px, 8vw, 36px);
+  }
+
+  .our-journey__subtitle {
+    font-size: 15.5px;
+  }
+
+  .stat-item__icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 10px;
+  }
+
+  .stat-item__counter {
+    font-size: clamp(32px, 8.4vw, 38px);
+  }
+
+  .stat-item__label {
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+}

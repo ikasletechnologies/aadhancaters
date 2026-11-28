@@ -1,0 +1,559 @@
+/* ==========================================================================
+   How We Serve Section (Services Page)
+   Warm cream canvas (#FFFDF7 -> #FCF5EB / #FFF8EF), top corner lotus mandala
+   outlines (#FFD28A), centered Cormorant Garamond italic heading (#800009)
+   with golden ornamental flourishes, supporting subtitle, and a single
+   horizontal 4-step row featuring 110-125px maroon gradient circular icons,
+   3 golden dashed horizontal connectors with centered maroon right-arrows,
+   and sequential left-to-right entrance choreography.
+   ========================================================================== */
+
+.how-we-serve {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 74% 58% at 50% 48%, #fff8ef 0%, #fcf5eb 66%, #fcf3e7 100%),
+    linear-gradient(180deg, #fffdf7 0%, #fcf5eb 18%, #fcf5eb 100%);
+  padding: clamp(50px, 4.6vw, 70px) 4%;
+  overflow: hidden;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+/* Prevent App.tsx global aadhan-reveal from colliding with section animations */
+.how-we-serve.aadhan-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Upper Corner Golden Mandala Decorations */
+.how-we-serve__mandala {
+  position: absolute;
+  top: -8px;
+  width: clamp(134px, 12vw, 186px);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.how-we-serve__mandala--tl {
+  left: -8px;
+}
+
+.how-we-serve__mandala--tr {
+  right: -8px;
+  transform: scaleX(-1);
+}
+
+.how-we-serve__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Section Heading, Ornamental Flourishes & Subtitle
+   ========================================================================== */
+
+.how-we-serve__header {
+  text-align: center;
+  margin-bottom: clamp(40px, 3.4vw, 50px);
+}
+
+.how-we-serve__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.how-we-serve__flourish {
+  width: clamp(80px, 6.8vw, 106px);
+  height: auto;
+  flex-shrink: 0;
+  display: block;
+}
+
+.how-we-serve__flourish--right {
+  transform: scaleX(-1);
+}
+
+.how-we-serve__flourish-path {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+.how-we-serve__flourish-stroke {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+/* Explicitly override globals.css heading defaults */
+.how-we-serve .how-we-serve__heading {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  font-size: clamp(52px, 4.1vw, 62px);
+  line-height: 1.15;
+  color: #800009;
+  text-align: center;
+}
+
+.how-we-serve__heading-mask {
+  display: block;
+  overflow: hidden;
+  padding: 2px 6px 4px;
+}
+
+.how-we-serve__heading-text {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease;
+}
+
+.how-we-serve .how-we-serve__subtitle {
+  margin: clamp(10px, 1vw, 14px) auto 0;
+  max-width: 640px;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(18px, 1.38vw, 20.5px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #171717;
+  text-align: center;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+/* ==========================================================================
+   Horizontal Four-Step Timeline & Golden Dashed Connectors
+   ========================================================================== */
+
+.how-we-serve__timeline {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) clamp(26px, 2.5vw, 40px) minmax(0, 1fr) clamp(26px, 2.5vw, 40px)
+    minmax(0, 1fr) clamp(26px, 2.5vw, 40px) minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+}
+
+.serve-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  padding-inline: clamp(4px, 0.6vw, 10px);
+  cursor: default;
+}
+
+/* Circular Maroon Gradient Icon Container (110-125px) */
+.serve-step__circle {
+  position: relative;
+  z-index: 2;
+  width: clamp(110px, 8.2vw, 122px);
+  height: clamp(110px, 8.2vw, 122px);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #a50819 0%, #800009 48%, #650008 100%);
+  border: 2px solid rgba(255, 245, 227, 0.92);
+  box-shadow: 0 5px 14px rgba(101, 0, 8, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.2s + var(--serve-step-index, 0) * 0.24s);
+}
+
+.serve-step:hover .serve-step__circle {
+  transform: translate3d(0, -4px, 0) scale(1.06);
+  background: linear-gradient(145deg, #b80a1d 0%, #92020c 50%, #720009 100%);
+  box-shadow: 0 10px 22px rgba(101, 0, 8, 0.18);
+}
+
+.serve-step__svg {
+  width: clamp(54px, 4.1vw, 62px);
+  height: clamp(54px, 4.1vw, 62px);
+  display: block;
+}
+
+.serve-step__svg-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.26s + var(--serve-step-index, 0) * 0.24s);
+}
+
+.serve-step__svg-path--sub1 {
+  transition-delay: calc(0.32s + var(--serve-step-index, 0) * 0.24s);
+}
+
+.serve-step__svg-path--sub2 {
+  transition-delay: calc(0.38s + var(--serve-step-index, 0) * 0.24s);
+}
+
+.serve-step__svg-path--sub3 {
+  transition-delay: calc(0.44s + var(--serve-step-index, 0) * 0.24s);
+}
+
+/* Step Titles & Descriptions (Locked Vertical Baseline Across Steps) */
+.serve-step__title {
+  margin: clamp(18px, 1.45vw, 22px) 0 0;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(22px, 1.62vw, 24.5px);
+  line-height: 1.3;
+  color: #800009;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    color 0.3s ease,
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.28s + var(--serve-step-index, 0) * 0.24s),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.28s + var(--serve-step-index, 0) * 0.24s);
+}
+
+.serve-step:hover .serve-step__title {
+  color: #a50819;
+}
+
+.serve-step__description {
+  margin: clamp(8px, 0.78vw, 11px) auto 0;
+  max-width: 280px;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(16px, 1.18vw, 17.8px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #171717;
+  text-align: center;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.32s + var(--serve-step-index, 0) * 0.24s),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.32s + var(--serve-step-index, 0) * 0.24s);
+}
+
+/* Golden Dashed Horizontal Connector & Centered Maroon Arrow */
+.serve-connector {
+  position: relative;
+  height: clamp(110px, 8.2vw, 122px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.serve-connector__line--desktop {
+  position: absolute;
+  left: clamp(-104px, -7.2vw, -54px);
+  right: clamp(-104px, -7.2vw, -54px);
+  top: 50%;
+  height: 6px;
+  width: auto;
+  transform: translateY(-50%);
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.36s + var(--serve-connector-index, 0) * 0.24s),
+    opacity 0.35s ease calc(0.36s + var(--serve-connector-index, 0) * 0.24s);
+}
+
+.serve-connector__line--mobile {
+  display: none;
+}
+
+.serve-connector__arrow-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fcf5eb 60%, rgba(252, 245, 235, 0) 100%);
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.42s + var(--serve-connector-index, 0) * 0.24s),
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.42s + var(--serve-connector-index, 0) * 0.24s);
+}
+
+.serve-connector__arrow {
+  width: clamp(24px, 1.8vw, 28px);
+  height: clamp(24px, 1.8vw, 28px);
+  color: #800009;
+  display: block;
+}
+
+/* ==========================================================================
+   Scroll-Triggered Initial States & Reduced Motion Accessibility
+   ========================================================================== */
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .how-we-serve__mandala {
+  opacity: 0;
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .how-we-serve__flourish-path {
+  clip-path: inset(0 0 0 100%);
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .how-we-serve__flourish-stroke {
+  stroke-dashoffset: 100;
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .how-we-serve__heading-text {
+  opacity: 0;
+  transform: translateY(106%);
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .how-we-serve__subtitle {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .serve-step__circle {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.8);
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .serve-step__svg-path {
+  stroke-dashoffset: 100;
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .serve-step__title,
+.how-we-serve--animate:not(.how-we-serve--revealed) .serve-step__description {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .serve-connector__line--desktop {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .serve-connector__line--mobile {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+}
+
+.how-we-serve--animate:not(.how-we-serve--revealed) .serve-connector__arrow-pill {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-we-serve *,
+  .how-we-serve *::before,
+  .how-we-serve *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.how-we-serve.is-reduced-motion *,
+.how-we-serve.is-reduced-motion *::before,
+.how-we-serve.is-reduced-motion *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Laptop / Tablet / Mobile Vertical Timeline)
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .how-we-serve .how-we-serve__heading {
+    font-size: clamp(44px, 4.4vw, 54px);
+  }
+
+  .serve-step__title {
+    font-size: clamp(19px, 1.75vw, 22px);
+    white-space: normal;
+  }
+
+  .serve-step__description {
+    font-size: clamp(15px, 1.35vw, 17px);
+  }
+}
+
+/* Tablet layout keeping 4 horizontal columns comfortably scaled */
+@media (max-width: 1060px) {
+  .how-we-serve {
+    padding: 48px 3.5% 58px;
+  }
+
+  .how-we-serve__mandala {
+    width: clamp(106px, 14vw, 148px);
+  }
+
+  .how-we-serve__header {
+    margin-bottom: 36px;
+  }
+
+  .how-we-serve .how-we-serve__heading {
+    font-size: clamp(40px, 4.6vw, 48px);
+  }
+
+  .how-we-serve .how-we-serve__subtitle {
+    font-size: 18px;
+  }
+
+  .how-we-serve__timeline {
+    grid-template-columns:
+      minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  }
+
+  .serve-step__circle {
+    width: clamp(84px, 9vw, 94px);
+    height: clamp(84px, 9vw, 94px);
+  }
+
+  .serve-step__svg {
+    width: clamp(44px, 4.6vw, 50px);
+    height: clamp(44px, 4.6vw, 50px);
+  }
+
+  .serve-connector {
+    height: clamp(84px, 9vw, 94px);
+  }
+
+  .serve-connector__line--desktop {
+    left: clamp(-66px, -6.2vw, -36px);
+    right: clamp(-66px, -6.2vw, -36px);
+  }
+
+  .serve-step__title {
+    font-size: clamp(18px, 1.9vw, 20px);
+  }
+
+  .serve-step__description {
+    font-size: 15px;
+    max-width: 205px;
+  }
+}
+
+/* Mobile Layout: Clean Vertical Timeline with Downward Rotated Arrows */
+@media (max-width: 720px) {
+  .how-we-serve {
+    padding: 44px 5% 52px;
+  }
+
+  .how-we-serve__mandala {
+    width: clamp(82px, 22vw, 114px);
+    opacity: 0.62;
+  }
+
+  .how-we-serve__header {
+    margin-bottom: 32px;
+  }
+
+  .how-we-serve__title-row {
+    gap: 10px;
+  }
+
+  .how-we-serve__flourish {
+    width: clamp(46px, 14vw, 68px);
+  }
+
+  .how-we-serve .how-we-serve__heading {
+    font-size: clamp(30px, 8.2vw, 36px);
+  }
+
+  .how-we-serve .how-we-serve__subtitle {
+    font-size: 16px;
+  }
+
+  .how-we-serve__timeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .serve-step__circle {
+    width: 82px;
+    height: 82px;
+  }
+
+  .serve-step__svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .serve-step__title {
+    margin-top: 14px;
+    font-size: clamp(18px, 5vw, 20px);
+  }
+
+  .serve-step__description {
+    margin-top: 6px;
+    font-size: 15.5px;
+    max-width: 280px;
+  }
+
+  .serve-connector {
+    height: 58px;
+    width: 100%;
+    margin: 6px 0;
+  }
+
+  .serve-connector__line--desktop {
+    display: none;
+  }
+
+  .serve-connector__line--mobile {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 2px;
+    bottom: 2px;
+    width: 6px;
+    height: calc(100% - 4px);
+    transform: translateX(-50%);
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1)
+        calc(0.36s + var(--serve-connector-index, 0) * 0.24s),
+      opacity 0.35s ease calc(0.36s + var(--serve-connector-index, 0) * 0.24s);
+  }
+
+  .serve-connector__arrow-pill {
+    width: 30px;
+    height: 30px;
+  }
+
+  .serve-connector__arrow {
+    width: 22px;
+    height: 22px;
+    transform: rotate(90deg);
+  }
+}
+

@@ -1,0 +1,500 @@
+/* ==========================================================================
+   What Makes Us Special Section (About Us Page)
+   Two-column desktop layout (52% asymmetrical 4-photo food collage left,
+   48% heading + 6 orange circular checkmark highlights right), warm cream
+   canvas (#FCF5EB / #FFF8EF), mandala ornament, right-edge leaf sprig,
+   and soft organic bottom wave merging seamlessly into Our Team.
+   ========================================================================== */
+
+.what-makes-special {
+  --special-scroll: 0;
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #fff8ee 0%, #fcf5eb 24%, #fcf5eb 100%);
+  padding: clamp(62px, 5.2vw, 80px) 4%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Prevent App.tsx global aadhan-reveal initial state from interfering */
+.what-makes-special.aadhan-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.what-makes-special__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.what-makes-special__layout {
+  display: grid;
+  grid-template-columns: 52fr 48fr;
+  align-items: center;
+  gap: clamp(34px, 3.4vw, 50px);
+}
+
+/* Background Decorative Mandala between collage and checklist */
+.what-makes-special__mandala {
+  position: absolute;
+  left: 48.5%;
+  top: 50%;
+  width: clamp(240px, 24vw, 350px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.48;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+/* Right-Edge Fresh Green Leaf Branch */
+.what-makes-special__leaf {
+  position: absolute;
+  right: -8px;
+  bottom: clamp(64px, 11.5%, 114px);
+  width: clamp(138px, 11.4vw, 176px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  filter: drop-shadow(-3px 6px 10px rgba(34, 24, 12, 0.18));
+  transform-origin: 100% 56%;
+  transform: rotate(22deg) translate3d(0, calc(var(--special-scroll) * -14px), 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+  will-change: transform, opacity;
+}
+
+/* Full-Width Soft Cream & Light-Gold Bottom Wave */
+.what-makes-special__bottom-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(72px, 8vw, 128px);
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+/* ==========================================================================
+   Left Column (52%): Asymmetrical 4-Photo Food Collage
+   ========================================================================== */
+
+.what-makes-special__media-col {
+  width: 100%;
+  min-width: 0;
+}
+
+.special-collage {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 0.95vw, 14px);
+  width: 100%;
+}
+
+.special-collage__row {
+  display: grid;
+  gap: clamp(10px, 0.95vw, 14px);
+  width: 100%;
+}
+
+.special-collage__row--top {
+  grid-template-columns: 52fr 48fr;
+  height: clamp(232px, 19.5vw, 290px);
+}
+
+.special-collage__row--bottom {
+  grid-template-columns: 43fr 57fr;
+  height: clamp(156px, 13.4vw, 194px);
+}
+
+.special-collage__tile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(22px, 2vw, 28px);
+  overflow: hidden;
+  background-color: #f3e4cd;
+  box-shadow: 0 8px 20px rgba(72, 34, 8, 0.08);
+  transition: box-shadow 0.4s ease;
+}
+
+.special-collage__tile:hover {
+  box-shadow: 0 14px 30px rgba(72, 34, 8, 0.16);
+}
+
+.special-collage__reveal {
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.08s + var(--tile-index, 0) * 0.14s),
+    opacity 0.65s ease calc(0.08s + var(--tile-index, 0) * 0.14s);
+}
+
+.special-collage__parallax {
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, calc(var(--special-scroll) * -12px), 0) scale(1.06);
+  will-change: transform;
+}
+
+.special-collage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.special-collage__tile:hover .special-collage__img {
+  transform: scale(1.05);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* ==========================================================================
+   Right Column (48%): Heading & 6-Item Feature Checklist
+   ========================================================================== */
+
+.what-makes-special__content-col {
+  width: 100%;
+  min-width: 0;
+  padding-left: clamp(2px, 0.7vw, 14px);
+  box-sizing: border-box;
+}
+
+/* Explicitly override globals.css heading defaults */
+.what-makes-special .what-makes-special__title {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  font-size: clamp(28px, 3.35vw, 48px);
+  line-height: 1.15;
+  color: #650008;
+  text-align: left;
+  margin: 0 0 clamp(20px, 2.2vw, 30px);
+}
+
+.what-makes-special__title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.what-makes-special__title-text {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.75s ease;
+}
+
+/* Feature Checklist */
+.special-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.3vw, 18px);
+}
+
+.special-checklist__item {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.35vw, 20px);
+  cursor: default;
+}
+
+.special-checklist__badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(32px, 2.6vw, 37px);
+  height: clamp(32px, 2.6vw, 37px);
+  border-radius: 50%;
+  background-color: #ff7900;
+  border: 2px solid #fff8ef;
+  box-shadow: 0 3px 8px rgba(255, 121, 0, 0.22);
+  flex-shrink: 0;
+  transform: scale(1);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.14s + var(--check-index, 0) * 0.13s),
+    background-color 0.28s ease,
+    opacity 0.5s ease calc(0.14s + var(--check-index, 0) * 0.13s);
+}
+
+.special-checklist__item:hover .special-checklist__badge {
+  transform: scale(1.08);
+  background-color: #e25a00;
+  transition-delay: 0s;
+}
+
+.special-checklist__icon {
+  width: clamp(18px, 1.4vw, 21px);
+  height: clamp(18px, 1.4vw, 21px);
+  display: block;
+}
+
+.special-checklist__tick {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.26s + var(--check-index, 0) * 0.13s);
+}
+
+.special-checklist__text {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(15px, 1.38vw, 20px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #171717;
+  text-align: left;
+  transform: translateX(0);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.2s + var(--check-index, 0) * 0.13s),
+    opacity 0.55s ease calc(0.2s + var(--check-index, 0) * 0.13s);
+}
+
+.special-checklist__item:hover .special-checklist__text {
+  transform: translateX(3px);
+  transition-delay: 0s;
+}
+
+/* ==========================================================================
+   Scroll-Triggered Reveal Choreography
+   ========================================================================== */
+
+.what-makes-special--animate:not(.what-makes-special--revealed)
+  .what-makes-special__mandala {
+  opacity: 0;
+}
+
+.what-makes-special--animate:not(.what-makes-special--revealed)
+  .what-makes-special__leaf {
+  opacity: 0;
+  transform: rotate(28deg) translate3d(22px, 10px, 0) scale(0.92);
+}
+
+.what-makes-special--animate:not(.what-makes-special--revealed)
+  .what-makes-special__bottom-wave {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.what-makes-special--animate:not(.what-makes-special--revealed)
+  .special-collage__reveal {
+  opacity: 0.25;
+  clip-path: inset(100% 0 0 0);
+}
+
+.what-makes-special--animate:not(.what-makes-special--revealed)
+  .special-collage__img {
+  transform: scale(1.08);
+}
+
+.what-makes-special--animate:not(.what-makes-special--revealed)
+  .what-makes-special__title-text {
+  opacity: 0;
+  transform: translateY(105%);
+}
+
+.what-makes-special--animate:not(.what-makes-special--revealed)
+  .special-checklist__badge {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.what-makes-special--animate:not(.what-makes-special--revealed)
+  .special-checklist__tick {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.what-makes-special--animate.what-makes-special--revealed
+  .special-checklist__tick {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.what-makes-special--animate:not(.what-makes-special--revealed)
+  .special-checklist__text {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .what-makes-special * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.what-makes-special.is-reduced-motion * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .what-makes-special {
+    padding: 58px 4%;
+  }
+
+  .what-makes-special__leaf {
+    right: -12px;
+    bottom: clamp(28px, 6%, 56px);
+    width: clamp(114px, 11vw, 140px);
+  }
+
+  .what-makes-special__layout {
+    gap: 32px;
+  }
+
+  .special-collage__row--top {
+    height: clamp(200px, 21vw, 248px);
+  }
+
+  .special-collage__row--bottom {
+    height: clamp(138px, 14.5vw, 170px);
+  }
+
+  .what-makes-special .what-makes-special__title {
+    font-size: clamp(34px, 3.8vw, 42px);
+    margin-bottom: 20px;
+  }
+
+  .special-checklist__text {
+    font-size: clamp(15px, 1.55vw, 17.5px);
+  }
+}
+
+/* Tablet stacked threshold cleanly preserving asymmetrical collage above checklist */
+@media (max-width: 900px) {
+  .what-makes-special {
+    padding: 52px 4.5% 88px;
+  }
+
+  .what-makes-special__leaf {
+    width: clamp(102px, 13.5vw, 126px);
+    right: -10px;
+    bottom: 16px;
+  }
+
+  .what-makes-special__layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .what-makes-special__media-col {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .special-collage__row--top {
+    height: clamp(190px, 32vw, 260px);
+  }
+
+  .special-collage__row--bottom {
+    height: clamp(135px, 22.5vw, 185px);
+  }
+
+  .what-makes-special__content-col {
+    max-width: 580px;
+    margin: 0 auto;
+    padding-left: 0;
+  }
+
+  .what-makes-special .what-makes-special__title {
+    font-size: clamp(32px, 5vw, 42px);
+  }
+}
+
+/* Mobile rules: rounded 14-18px, gaps 6-8px, left-aligned checklist */
+@media (max-width: 640px) {
+  .what-makes-special {
+    padding: 46px 5% 92px;
+  }
+
+  .what-makes-special__mandala {
+    width: 175px;
+    left: 72%;
+    top: 58%;
+    opacity: 0.34;
+  }
+
+  .what-makes-special__leaf {
+    width: 84px;
+    right: -8px;
+    top: auto;
+    bottom: 14px;
+  }
+
+  .special-collage,
+  .special-collage__row {
+    gap: 8px;
+  }
+
+  .special-collage__row--top {
+    height: clamp(135px, 34vw, 188px);
+  }
+
+  .special-collage__row--bottom {
+    height: clamp(98px, 24.5vw, 138px);
+  }
+
+  .special-collage__tile {
+    border-radius: 16px;
+  }
+
+  .what-makes-special .what-makes-special__title {
+    font-size: clamp(28px, 7.6vw, 34px);
+    margin-bottom: 18px;
+  }
+
+  .special-checklist {
+    gap: 14px;
+  }
+
+  .special-checklist__item {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .special-checklist__badge {
+    width: 28px;
+    height: 28px;
+    margin-top: 1px;
+  }
+
+  .special-checklist__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .special-checklist__text {
+    font-size: clamp(14.5px, 4vw, 16px);
+    line-height: 1.48;
+  }
+}

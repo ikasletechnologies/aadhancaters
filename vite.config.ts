@@ -10,6 +10,7 @@ const validPublicRoutes = new Set([
   '/about',
   '/services',
   '/menu',
+  '/gallery',
   '/contact',
   '/faq',
   '/terms',

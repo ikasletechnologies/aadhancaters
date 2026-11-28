@@ -1,0 +1,498 @@
+.how-it-works {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 60px 5% 100px;
+  background-color: #FCF3E7;
+  background-image:
+    linear-gradient(180deg, #FDF6EB 0%, #FCF3E7 54px, #FCF3E7 100%),
+    radial-gradient(ellipse 72% 56% at 50% 42%, rgba(255, 252, 246, 0.7) 0%, rgba(252, 243, 231, 0) 100%);
+  color: #252525;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+/* Top-left and top-right golden mandala corner decorations */
+.how-it-works__mandala {
+  position: absolute;
+  top: -6px;
+  width: clamp(135px, 13vw, 210px);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.how-it-works__mandala--tl {
+  left: -4px;
+}
+
+.how-it-works__mandala--tr {
+  right: -4px;
+  transform: scaleX(-1);
+}
+
+/* Bottom-left and bottom-right botanical leaf outline illustrations */
+.how-it-works__leaf {
+  position: absolute;
+  bottom: 22px;
+  width: clamp(120px, 11vw, 178px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.how-it-works.is-animated .how-it-works__leaf {
+  opacity: 1;
+}
+
+.how-it-works__leaf--bl {
+  left: -6px;
+}
+
+.how-it-works__leaf--br {
+  right: -6px;
+  transform: scaleX(-1);
+}
+
+.how-it-works__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Heading & subtitle with choreographed sequence */
+.how-it-works__header {
+  margin-bottom: 74px;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.how-it-works.is-animated .how-it-works__header {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.how-it-works__heading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.8vw, 26px);
+  max-width: 100%;
+}
+
+.how-it-works__flourish {
+  width: clamp(64px, 7vw, 108px);
+  height: auto;
+  flex-shrink: 0;
+  opacity: 0;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    opacity 0.55s ease 0.14s;
+}
+
+.how-it-works__flourish--right {
+  transform: scaleX(-1);
+}
+
+.how-it-works.is-animated .how-it-works__flourish--left,
+.how-it-works.is-animated .how-it-works__flourish--right {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.how-it-works .how-it-works__title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  font-size: clamp(48px, 3.6vw, 54px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #580009;
+}
+
+.how-it-works .how-it-works__title-accent {
+  color: #AC0920;
+}
+
+.how-it-works .how-it-works__intro {
+  margin: 8px auto 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #252525;
+  text-align: center;
+}
+
+/* 4-card single horizontal row */
+.how-it-works__steps {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+/* Ornamental card */
+.how-card {
+  position: relative;
+  flex: 0 0 clamp(248px, 19.6vw, 282px);
+  min-height: 204px;
+  padding: 64px 20px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--step-index, 0) * 160ms + 200ms);
+}
+
+.how-it-works.is-animated .how-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.how-it-works.is-animated .how-card:hover {
+  transform: translate3d(0, -5px, 0);
+  transition-delay: 0ms;
+  transition-duration: 0.28s;
+}
+
+.how-card__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(88, 38, 10, 0.08));
+  transition: filter 0.28s ease;
+}
+
+.how-card:hover .how-card__frame {
+  filter: drop-shadow(0 14px 26px rgba(88, 38, 10, 0.14));
+}
+
+.how-card__outer-border {
+  transition: stroke 0.28s ease, filter 0.28s ease;
+}
+
+.how-card:hover .how-card__outer-border {
+  filter: brightness(1.1);
+}
+
+/* Circular maroon icon badge overlapping top center */
+.how-card__badge {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #9B0A15 0%, #800009 55%, #580009 100%);
+  border: 3px solid #FFF9EE;
+  box-shadow:
+    0 0 0 1.5px rgba(226, 169, 56, 0.55),
+    0 8px 18px rgba(88, 0, 9, 0.28);
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  z-index: 2;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.78);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+  transition-delay: calc(var(--step-index, 0) * 160ms + 290ms);
+}
+
+.how-it-works.is-animated .how-card__badge {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.how-it-works.is-animated .how-card:hover .how-card__badge {
+  transform: translateX(-50%) scale(1.05);
+  box-shadow:
+    0 0 0 2px rgba(245, 173, 0, 0.8),
+    0 10px 22px rgba(88, 0, 9, 0.34);
+  transition-delay: 0ms;
+  transition-duration: 0.28s;
+}
+
+.how-card__badge svg {
+  width: 56px;
+  height: 56px;
+}
+
+.how-card__body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.how-it-works .how-card__title {
+  margin: 0 0 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #6B050D;
+}
+
+.how-it-works .how-card__desc {
+  max-width: 196px;
+  margin: 0 auto;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #252525;
+}
+
+.how-card__accent {
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: #E2A220;
+}
+
+/* Dashed maroon arrow connectors aligned with the center of the circular badges */
+.how-step__connector {
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1px clamp(6px, 0.7vw, 12px) 0;
+  min-width: 40px;
+  max-width: 82px;
+}
+
+.how-step__arrow--horizontal {
+  width: clamp(46px, 4.4vw, 66px);
+  height: 20px;
+  display: block;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+  transition-delay: calc(var(--step-index, 0) * 160ms + 360ms);
+}
+
+.how-it-works.is-animated .how-step__arrow--horizontal {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.how-step__arrow--vertical {
+  display: none;
+}
+
+/* Narrow desktop safeguard before tablet breakpoint */
+@media (max-width: 1240px) and (min-width: 1025px) {
+  .how-card {
+    flex: 0 0 clamp(216px, 19.4vw, 250px);
+    padding: 60px 18px 22px;
+  }
+
+  .how-card__badge {
+    width: 92px;
+    height: 92px;
+    top: -36px;
+  }
+
+  .how-card__badge svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .how-step__connector {
+    min-width: 34px;
+    padding-inline: 4px;
+    padding-top: 0;
+  }
+
+  .how-step__arrow--horizontal {
+    width: 36px;
+  }
+}
+
+/* Tablet layout: 2 cards per row, hide inter-row connectors */
+@media (max-width: 1024px) {
+  .how-it-works {
+    padding: 54px 5% 84px;
+  }
+
+  .how-it-works .how-it-works__title {
+    font-size: 40px;
+  }
+
+  .how-it-works__header {
+    margin-bottom: 68px;
+  }
+
+  .how-it-works__steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 66px 28px;
+    max-width: 720px;
+    margin: 0 auto;
+    justify-items: center;
+  }
+
+  .how-card {
+    flex: none;
+    width: 100%;
+    max-width: 310px;
+  }
+
+  .how-step__connector {
+    display: none;
+  }
+
+  .how-it-works__mandala {
+    width: 130px;
+  }
+
+  .how-it-works__leaf {
+    width: 115px;
+  }
+}
+
+/* Mobile layout: single column with vertical downward dashed connectors */
+@media (max-width: 640px) {
+  .how-it-works {
+    padding: 46px 5% 78px;
+  }
+
+  .how-it-works__mandala {
+    width: 88px;
+    opacity: 0.72;
+  }
+
+  .how-it-works__leaf {
+    width: 82px;
+    bottom: 16px;
+    opacity: 0.72;
+  }
+
+  .how-it-works__header {
+    margin-bottom: 58px;
+  }
+
+  .how-it-works__heading {
+    gap: 10px;
+  }
+
+  .how-it-works__flourish {
+    width: 44px;
+  }
+
+  .how-it-works .how-it-works__title {
+    font-size: 32px;
+  }
+
+  .how-it-works .how-it-works__intro {
+    font-size: 15px;
+    max-width: 310px;
+  }
+
+  .how-it-works__steps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 320px;
+  }
+
+  .how-card {
+    flex: none;
+    width: 100%;
+    max-width: 290px;
+    min-height: 196px;
+    padding: 58px 22px 22px;
+  }
+
+  .how-card__badge {
+    top: -36px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .how-card__badge svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .how-step__connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0 46px;
+    min-width: 0;
+  }
+
+  .how-step__arrow--horizontal {
+    display: none;
+  }
+
+  .how-step__arrow--vertical {
+    display: block;
+    width: 20px;
+    height: 42px;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.45s ease;
+    transition-delay: calc(var(--step-index, 0) * 160ms + 360ms);
+  }
+
+  .how-it-works.is-animated .how-step__arrow--vertical {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-it-works__header,
+  .how-it-works__flourish--left,
+  .how-it-works__flourish--right,
+  .how-card,
+  .how-card__badge,
+  .how-step__arrow--horizontal,
+  .how-step__arrow--vertical,
+  .how-it-works__leaf {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .how-it-works.is-animated .how-card__badge {
+    transform: translateX(-50%) !important;
+  }
+
+  .how-it-works.is-animated .how-card:hover {
+    transform: none !important;
+  }
+
+  .how-it-works.is-animated .how-card:hover .how-card__badge {
+    transform: translateX(-50%) !important;
+  }
+}

@@ -11,7 +11,7 @@ export function MenuPage() {
       if (VALID_CATEGORIES.includes(p)) return p
       if (VALID_CATEGORIES.includes(h)) return h
     }
-    return 'overview'
+    return 'breakfast'
   })
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export function MenuPage() {
       } else if (VALID_CATEGORIES.includes(h)) {
         setActiveCategory(h)
       } else {
-        setActiveCategory('overview')
+        setActiveCategory('breakfast')
       }
     }
     window.addEventListener('hashchange', handleLocation)
@@ -41,7 +41,6 @@ export function MenuPage() {
     } else {
       window.history.pushState(null, '', `#${id}`)
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (

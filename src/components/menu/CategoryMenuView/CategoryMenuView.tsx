@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { ArrowLeft, Utensils, Check, Trash2, X } from 'lucide-react'
+import { MenuContentSection } from '../MenuContentSection/MenuContentSection'
 import './CategoryMenuView.css'
 
 interface MenuSet {
@@ -746,21 +747,21 @@ const CUSTOM_MEAL_TABS: CustomMealTab[] = [
 
 interface CategoryMenuViewProps {
   category: 'breakfast' | 'lunch' | 'dinner' | 'sweet' | 'bakshanam' | 'custom'
-  onBack: () => void
+  onBack?: () => void
+  embeddedLayout?: boolean
 }
 
-export const CategoryMenuView: React.FC<CategoryMenuViewProps> = ({ category, onBack }) => {
+export const CategoryMenuView: React.FC<CategoryMenuViewProps> = ({
+  category,
+  onBack,
+  embeddedLayout = false,
+}) => {
   const config = CATEGORY_DATA[category] || CATEGORY_DATA.breakfast
   const [activeSetId, setActiveSetId] = useState<string>(config.sets[0]?.id || '')
   const [activeCustomTabId, setActiveCustomTabId] = useState<string>('breakfast')
   const [selectedCustomItems, setSelectedCustomItems] = useState<{ name: string; category: string }[]>([])
   const [eventDate, setEventDate] = useState<string>('')
   const [guestCount, setGuestCount] = useState<string>('')
-
-  useEffect(() => {
-    setActiveSetId(config.sets[0]?.id || '')
-    setActiveCustomTabId('breakfast')
-  }, [category, config])
 
   const activeSet = config.sets.find((s) => s.id === activeSetId) || config.sets[0]
   const currentCustomTab =
@@ -827,22 +828,28 @@ export const CategoryMenuView: React.FC<CategoryMenuViewProps> = ({ category, on
   }
 
   return (
-    <div className="category-view-section">
+    <div
+      className={`category-view-section${embeddedLayout ? ' category-view-section--sidebar-layout' : ''}`}
+    >
       <div className="category-view-container">
-        {/* Back Button */}
-        <div className="category-top-controls">
-          <button type="button" className="category-back-btn" onClick={onBack}>
-            <ArrowLeft size={16} />
-            <span>Back to Menu Card</span>
-          </button>
-        </div>
+        {/* Back Button (when viewed standalone without sidebar) */}
+        {!embeddedLayout && onBack && (
+          <div className="category-top-controls">
+            <button type="button" className="category-back-btn" onClick={onBack}>
+              <ArrowLeft size={16} />
+              <span>Back to Menu Card</span>
+            </button>
+          </div>
+        )}
 
-        {/* Heading */}
-        <div className="category-heading-wrap">
-          <h2 className="category-heading">
-            {category === 'custom' ? 'Custom Menu' : config.title}
-          </h2>
-        </div>
+        {/* Heading — hidden for non-custom embedded layout (MenuContentSection provides its own heading) */}
+        {!(embeddedLayout && category !== 'custom') && (
+          <div className="category-heading-wrap">
+            <h2 className="category-heading">
+              {category === 'custom' ? 'Custom Menu' : config.title}
+            </h2>
+          </div>
+        )}
 
         {category === 'custom' ? (
           <>
@@ -1051,6 +1058,13 @@ export const CategoryMenuView: React.FC<CategoryMenuViewProps> = ({ category, on
               </div>
             )}
           </>
+        ) : embeddedLayout ? (
+          <MenuContentSection
+            category={category}
+            sets={config.sets}
+            activeSetId={activeSet?.id}
+            onSelectSet={setActiveSetId}
+          />
         ) : (
           /* Standard 3 Columns Layout: Tabs | Items (2 columns) | Plate(s) */
           <div className="category-content-grid">
@@ -1097,20 +1111,28 @@ export const CategoryMenuView: React.FC<CategoryMenuViewProps> = ({ category, on
               )}
             </nav>
 
-            {/* Column 2: Items List (2 columns) */}
-            <div className="category-items-panel">
+            {/* Column 2 & 3: Staggered Dish List & Crossfading Plate */}
+            <div key={`${category}-${activeSetId}`} className="category-items-panel category-panel--animate">
               <div className="category-items-columns">
                 <div className="category-items-subcol">
-                  {activeSet?.col1.map((item) => (
-                    <p key={item} className="category-item-line">
+                  {activeSet?.col1.map((item, idx) => (
+                    <p
+                      key={item}
+                      className="category-item-line"
+                      style={{ '--dish-delay': `${idx * 28}ms` } as React.CSSProperties}
+                    >
                       <Utensils size={14} className="category-item-bullet" aria-hidden="true" />
                       <span>{item}</span>
                     </p>
                   ))}
                 </div>
                 <div className="category-items-subcol">
-                  {activeSet?.col2.map((item) => (
-                    <p key={item} className="category-item-line">
+                  {activeSet?.col2.map((item, idx) => (
+                    <p
+                      key={item}
+                      className="category-item-line"
+                      style={{ '--dish-delay': `${(idx + activeSet.col1.length) * 24}ms` } as React.CSSProperties}
+                    >
                       <Utensils size={14} className="category-item-bullet" aria-hidden="true" />
                       <span>{item}</span>
                     </p>
@@ -1119,8 +1141,8 @@ export const CategoryMenuView: React.FC<CategoryMenuViewProps> = ({ category, on
               </div>
             </div>
 
-            {/* Column 3: Mandala Plate(s) */}
-            <div className="category-plate-wrap">
+            {/* Column 3: Mandala Plate(s) with smooth crossfade */}
+            <div key={`${category}-plate`} className="category-plate-wrap category-plate--animate">
               {config.plates.map((plateImg, idx) => (
                 <img
                   key={idx}

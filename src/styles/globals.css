@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --color-background: #fffaf2;
+  --color-background: #fdf6eb;
   --color-text-primary: #2f2925;
 }
 
@@ -129,8 +129,7 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
   display: none !important;
 }
 
-/* Consistent hero sizing across Home, About, Services, Menu and Contact */
-.hero-section,
+/* Consistent hero sizing across About, Services, Menu and Contact */
 .about-hero,
 .contact-hero,
 .menu-hero {
@@ -139,7 +138,6 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
   max-height: 610px;
 }
 
-.hero-section__background,
 .about-hero__image,
 .contact-hero__image,
 .menu-hero__image {
@@ -148,7 +146,6 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
 }
 
 @media (max-width: 1300px) {
-  .hero-section,
   .about-hero,
   .contact-hero,
   .menu-hero {
@@ -159,7 +156,6 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
 }
 
 @media (max-width: 900px) {
-  .hero-section,
   .about-hero,
   .contact-hero,
   .menu-hero {
@@ -170,7 +166,6 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
 }
 
 @media (max-width: 640px) {
-  .hero-section,
   .about-hero,
   .contact-hero,
   .menu-hero {
@@ -181,7 +176,6 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
 }
 
 @media (min-width: 901px) {
-  .hero-section,
   .about-hero,
   .contact-hero,
   .menu-hero {
@@ -190,7 +184,6 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
     max-height: 560px !important;
   }
 
-  .hero-section__background,
   .about-hero__image,
   .contact-hero__image,
   .menu-hero__image {
@@ -202,24 +195,52 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
   position: sticky;
   top: 0;
   z-index: 50;
-  height: 80px;
-  background: rgba(255, 250, 242, 0.96);
+  height: clamp(76px, 5.6vw, 96px);
+  background: rgba(253, 247, 238, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-top: 0;
-  border-bottom: 1px solid #eadfce;
-  box-shadow: 0 3px 14px rgba(70, 40, 18, 0.06);
-  transition: all 0.25s ease;
+  border-bottom: 1px solid rgba(226, 206, 179, 0.55);
+  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, backdrop-filter 0.28s ease;
+}
+
+.aadhan-header--overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.aadhan-header--overlay.is-scrolled,
+.aadhan-header--overlay.is-menu-open {
+  background: rgba(253, 247, 238, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: rgba(226, 206, 179, 0.65);
+  box-shadow: 0 4px 16px rgba(70, 40, 18, 0.06);
+}
+
+.aadhan-header--overlay:not(.is-scrolled) .aadhan-booking {
+  border: 1px solid rgba(255, 243, 218, 0.35);
+  box-shadow: 0 6px 18px rgba(68, 8, 12, 0.26);
 }
 
 .aadhan-header__inner {
   position: relative;
-  width: min(1280px, calc(100% - 48px));
+  width: 100%;
+  max-width: 1920px;
+  padding-inline: clamp(24px, 6.8vw, 130px);
   height: 100%;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  box-sizing: border-box;
 }
 
 .aadhan-logo {
@@ -237,7 +258,7 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
 
 .aadhan-logo img {
   display: block;
-  height: 52px;
+  height: clamp(54px, 4.4vw, 76px);
   width: auto;
   object-fit: contain;
 }
@@ -246,7 +267,7 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(12px, 1.2vw, 20px);
+  gap: clamp(16px, 2vw, 34px);
   height: 100%;
 }
 
@@ -255,23 +276,32 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 10px;
-  color: #3b3330;
+  gap: 4px;
+  padding: 6px 6px;
+  color: #2f231e;
   text-decoration: none;
   font-family: 'Poppins', sans-serif;
-  font-size: 13px;
+  font-size: clamp(13.5px, 0.98vw, 16px);
   font-weight: 500;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.15px;
   border-radius: 6px;
   transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.aadhan-nav__chevron {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  opacity: 0.8;
 }
 
 .aadhan-nav__link:hover {
-  color: #97080f;
+  color: #7c0e15;
 }
 
 .aadhan-nav__link.is-active {
-  color: #97080f;
+  color: #7c0e15;
   font-weight: 600;
 }
 
@@ -279,10 +309,10 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
   content: '';
   position: absolute;
   bottom: 2px;
-  left: 10px;
-  right: 10px;
+  left: 6px;
+  right: 6px;
   height: 2px;
-  background: #97080f;
+  background: #7c0e15;
   border-radius: 999px;
   transform: scaleX(0);
   transform-origin: center;
@@ -302,29 +332,30 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
 
 .aadhan-booking {
   justify-self: end;
-  min-width: 172px;
-  height: 44px;
-  padding: 0 18px;
+  min-width: 186px;
+  height: clamp(42px, 3vw, 50px);
+  padding: 0 clamp(20px, 1.5vw, 28px);
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  background: linear-gradient(135deg, #a40b17 0%, #83070f 100%);
+  gap: 9px;
+  background: linear-gradient(135deg, #830c14 0%, #67060c 100%);
   color: #fff;
   text-decoration: none;
   font-family: 'Poppins', sans-serif;
-  font-size: 13.5px;
+  font-size: clamp(13px, 0.94vw, 15px);
   font-weight: 600;
-  letter-spacing: 0.25px;
-  box-shadow: 0 4px 14px rgba(151, 8, 15, 0.24);
+  letter-spacing: 0.2px;
+  box-shadow: 0 5px 15px rgba(103, 6, 12, 0.26);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
 }
 
 .aadhan-booking:hover {
-  background: linear-gradient(135deg, #940a15 0%, #72060d 100%);
+  background: linear-gradient(135deg, #910f18 0%, #72080e 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(151, 8, 15, 0.35);
+  box-shadow: 0 7px 20px rgba(103, 6, 12, 0.34);
 }
 
 .aadhan-booking:active {
@@ -332,15 +363,16 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
 }
 
 .aadhan-booking svg {
-  width: 17px;
-  height: 17px;
-  color: #f7b944;
+  width: 16px;
+  height: 16px;
+  color: #ffffff;
   flex-shrink: 0;
 }
 
 .aadhan-booking__arrow {
-  margin-left: 2px;
-  font-size: 16px;
+  width: 15px;
+  height: 15px;
+  margin-left: 1px;
   transition: transform 0.2s ease;
 }
 
@@ -358,11 +390,12 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
     height: 68px;
   }
   .aadhan-header__inner {
-    width: calc(100% - 32px);
+    width: 100%;
+    padding-inline: 16px;
     grid-template-columns: 1fr auto;
   }
   .aadhan-logo img {
-    height: 44px;
+    height: 46px;
   }
   .aadhan-nav,
   .aadhan-booking {
@@ -442,6 +475,29 @@ button, .aadhan-booking, .hero-section__actions a, .menu-hero__content > a, .enq
   .aadhan-mobile-nav__booking svg {
     width: 17px;
     height: 17px;
-    color: #f7b944;
+    color: #ffffff;
   }
+}
+
+/* Shared global Home/About cream & subtle paper texture theme */
+.aadhan-page-bg {
+  position: relative;
+  background-color: #FCF3E7;
+  background-image:
+    linear-gradient(180deg, #FDF6EB 0%, #FCF5EB 56px, #FCF3E7 100%),
+    radial-gradient(ellipse 74% 58% at 50% 42%, rgba(255, 250, 242, 0.72) 0%, rgba(252, 243, 231, 0) 100%);
+}
+
+.aadhan-page-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.32;
+  background-image:
+    radial-gradient(rgba(186, 134, 62, 0.08) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(128, 0, 9, 0.03) 0.75px, transparent 0.75px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
 }

@@ -1,3 +1,18 @@
-import { CateringServices, HeroSection, SignatureMenu } from '@/components/home'
-import { CateringProcess } from '@/components/services'
-export function ServicesPage(){return <><HeroSection/><CateringServices/><SignatureMenu/><CateringProcess/></>}
+import {
+  HowWeServe,
+  ServicesBookingCTA,
+  ServicesHero,
+  WhatWeOffer,
+  WhyChooseUs,
+} from '@/components/services'
+export function ServicesPage() {
+  return (
+    <>
+      <ServicesHero />
+      <WhatWeOffer />
+      <WhyChooseUs />
+      <HowWeServe />
+      <ServicesBookingCTA />
+    </>
+  )
+}

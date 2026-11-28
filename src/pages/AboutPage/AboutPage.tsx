@@ -1,14 +1,21 @@
-import { AboutHero, AboutStats, AboutWhyChooseUs, OurStory, OurTeam, AboutCTA } from '@/components/about'
+import {
+  AboutBookingCTA,
+  AboutHero,
+  WhoWeAre,
+  MissionVision,
+  OurJourney,
+  WhatMakesUsSpecial,
+} from '@/components/about'
 
 export function AboutPage() {
   return (
     <>
       <AboutHero />
-      <OurStory />
-      <AboutStats />
-      <AboutWhyChooseUs />
-      <OurTeam />
-      <AboutCTA />
+      <WhoWeAre />
+      <MissionVision />
+      <OurJourney />
+      <WhatMakesUsSpecial />
+      <AboutBookingCTA />
     </>
   )
 }

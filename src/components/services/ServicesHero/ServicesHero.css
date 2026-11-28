@@ -1,0 +1,556 @@
+/* ==========================================================================
+   Services Page Hero Banner
+   Full-width cinematic maroon-and-gold hero banner (480–550px desktop height):
+   - Deep maroon radial/linear gradient + subtle 4.5% maroon floral watermark
+   - Left 45% content column (eyebrow flanked by gold lines, Cormorant Garamond
+     italic two-line heading #FFF8EF / #FFB000, crisp white Poppins summary)
+   - Right 55% gleaming brass catering biryani buffet photography with CSS
+     gradient mask blend, scroll parallax, and subtle culinary steam
+   - Decorative top-left green leaves + signature asymmetrical GoldenWave SVG
+   ========================================================================== */
+
+.services-hero {
+  --services-hero-scroll: 0;
+  position: relative;
+  width: 100%;
+  min-height: clamp(480px, 36.5vw, 540px);
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse 68% 92% at 24% 48%, #800009 0%, #650008 46%, #500000 100%),
+    linear-gradient(108deg, #500000 0%, #800009 36%, #500000 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Prevent App.tsx global aadhan-reveal from delaying hero entrance */
+.services-hero.aadhan-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Soft curved top warm cream transition beneath navigation header */
+.services-hero__top-wave {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(16px, 2vw, 28px);
+  z-index: 6;
+  pointer-events: none;
+  display: block;
+}
+
+/* Subtle traditional monochromatic maroon pattern (between 3% and 6% opacity) */
+.services-hero__pattern {
+  position: absolute;
+  left: 22%;
+  top: 50%;
+  width: clamp(320px, 31vw, 460px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.048;
+  mix-blend-mode: screen;
+}
+
+/* Top-Left Fresh Green Leaves behind text */
+.services-hero__leaf {
+  position: absolute;
+  top: -8px;
+  left: -10px;
+  width: clamp(120px, 9.8vw, 152px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  filter: drop-shadow(3px 6px 12px rgba(24, 2, 0, 0.45));
+  transform-origin: 18% 12%;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+  will-change: transform, opacity;
+}
+
+.services-hero--revealed .services-hero__leaf {
+  animation: servicesHeroLeafSway 6.5s ease-in-out 1.1s infinite;
+}
+
+@keyframes servicesHeroLeafSway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(1.8deg);
+  }
+}
+
+/* Right-Side Food Photography Composition (~55% focal zone, wide seamless blend) */
+.services-hero__visual {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 66%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 14%,
+    rgba(0, 0, 0, 0.78) 28%,
+    #000 42%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 14%,
+    rgba(0, 0, 0, 0.78) 28%,
+    #000 42%
+  );
+}
+
+.services-hero__photo-frame {
+  position: relative;
+  width: 100%;
+  height: 112%;
+  top: -4%;
+  transform: translate3d(0, calc(var(--services-hero-scroll) * 28px), 0);
+  will-change: transform;
+}
+
+.services-hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 60%;
+  display: block;
+  transform: scale(1);
+  opacity: 1;
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  will-change: transform, opacity;
+}
+
+/* Lightweight Culinary Steam Rising Above Hot Brass Vessels */
+.services-hero__steam {
+  position: absolute;
+  right: 12%;
+  bottom: 24%;
+  width: 36%;
+  height: 46%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.services-hero__steam-plume {
+  position: absolute;
+  bottom: 0;
+  width: 84px;
+  height: 150px;
+  filter: blur(11px);
+  opacity: 0;
+}
+
+.services-hero__steam-plume--front {
+  left: 36%;
+}
+
+.services-hero__steam-plume--mid {
+  left: 18%;
+  bottom: 12%;
+}
+
+.services-hero__steam-plume--rear {
+  left: 58%;
+  bottom: 14%;
+}
+
+.services-hero--revealed .services-hero__steam-plume--front {
+  animation: servicesSteamRise 4.8s ease-in-out 0.6s infinite;
+}
+
+.services-hero--revealed .services-hero__steam-plume--mid {
+  animation: servicesSteamRise 5.6s ease-in-out 2.1s infinite;
+}
+
+.services-hero--revealed .services-hero__steam-plume--rear {
+  animation: servicesSteamRise 5.2s ease-in-out 1.2s infinite;
+}
+
+@keyframes servicesSteamRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.92);
+  }
+  28% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, -54px, 0) scale(1.16);
+  }
+}
+
+/* Left Content Area (45% Column inside Max-Width 1440px Inner Container) */
+.services-hero__inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(54px, 4.8vw, 72px) clamp(32px, 8%, 116px) clamp(78px, 6.8vw, 102px);
+  box-sizing: border-box;
+}
+
+.services-hero__content {
+  width: 45%;
+  max-width: 560px;
+  min-width: 0;
+}
+
+/* Eyebrow Heading: "OUR SERVICES" Flanked by Horizontal Gold Bars */
+.services-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 18px);
+  margin: 0 0 clamp(14px, 1.4vw, 20px);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.services-hero__eyebrow-line {
+  display: inline-block;
+  width: clamp(45px, 3.8vw, 58px);
+  height: 2px;
+  background-color: #ffb000;
+  border-radius: 999px;
+  transform: scaleX(1);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
+}
+
+.services-hero__eyebrow-line--left {
+  transform-origin: right center;
+}
+
+.services-hero__eyebrow-line--right {
+  transform-origin: left center;
+}
+
+.services-hero__eyebrow-text {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(18px, 1.38vw, 21px);
+  font-weight: 500;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #fff8ef;
+  white-space: nowrap;
+}
+
+/* Main Italic Serif Two-Line Heading (Overrides globals.css h1 !important) */
+.services-hero .services-hero__title {
+  margin: 0 0 clamp(16px, 1.5vw, 22px);
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  font-size: clamp(76px, 5.9vw, 90px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-align: left;
+}
+
+.services-hero__line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 6px;
+}
+
+.services-hero__line {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.75s ease;
+}
+
+.services-hero__line--first {
+  color: #fff8ef;
+  transition-delay: 0.22s;
+}
+
+.services-hero__line--second {
+  color: #ffb000;
+  transition-delay: 0.37s;
+}
+
+/* Supporting White Description */
+.services-hero .services-hero__description {
+  margin: 0;
+  max-width: 520px;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(18px, 1.38vw, 20.5px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #ffffff;
+  text-align: left;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.48s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
+}
+
+/* Full-Width Organic Golden Wave Border Along Bottom Boundary */
+.services-hero__bottom-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(84px, 8.6vw, 136px);
+  pointer-events: none;
+  z-index: 5;
+  display: block;
+}
+
+.services-hero__wave-gold {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+/* ==========================================================================
+   Scroll / Load Entrance Initial States & Reduced Motion Accessibility
+   ========================================================================== */
+
+.services-hero--animate:not(.services-hero--revealed) .services-hero__leaf {
+  opacity: 0;
+  transform: translate3d(-18px, -16px, 0) scale(0.92);
+}
+
+.services-hero--animate:not(.services-hero--revealed) .services-hero__photo {
+  opacity: 0;
+  transform: translate3d(28px, 0, 0) scale(1.06);
+}
+
+.services-hero--animate:not(.services-hero--revealed) .services-hero__eyebrow {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.services-hero--animate:not(.services-hero--revealed) .services-hero__eyebrow-line {
+  transform: scaleX(0);
+}
+
+.services-hero--animate:not(.services-hero--revealed) .services-hero__line {
+  opacity: 0;
+  transform: translateY(108%);
+}
+
+.services-hero--animate:not(.services-hero--revealed) .services-hero__description {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.services-hero--animate:not(.services-hero--revealed) .services-hero__wave-gold {
+  clip-path: inset(0 100% 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-hero *,
+  .services-hero *::before,
+  .services-hero *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .services-hero__steam {
+    display: none;
+  }
+}
+
+.services-hero.is-reduced-motion *,
+.services-hero.is-reduced-motion *::before,
+.services-hero.is-reduced-motion *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+.services-hero.is-reduced-motion .services-hero__steam {
+  display: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Laptop / Tablet / Mobile)
+   ========================================================================== */
+
+@media (max-width: 1280px) {
+  .services-hero {
+    min-height: clamp(460px, 40vw, 510px);
+  }
+
+  .services-hero__inner {
+    padding: clamp(50px, 5vw, 68px) 6.5% clamp(74px, 7vw, 96px);
+  }
+
+  .services-hero__content {
+    width: 48%;
+  }
+
+  .services-hero .services-hero__title {
+    font-size: clamp(62px, 5.8vw, 76px);
+  }
+}
+
+/* Tablet layout maintaining 2-column horizontal balance */
+@media (max-width: 1080px) {
+  .services-hero {
+    min-height: 440px;
+  }
+
+  .services-hero__leaf {
+    width: clamp(98px, 11vw, 130px);
+  }
+
+  .services-hero__visual {
+    width: 62%;
+  }
+
+  .services-hero__inner {
+    padding: 50px 5.5% 78px;
+  }
+
+  .services-hero__content {
+    width: 49%;
+  }
+
+  .services-hero__eyebrow-line {
+    width: 40px;
+  }
+
+  .services-hero__eyebrow-text {
+    font-size: 16px;
+    letter-spacing: 2.5px;
+  }
+
+  .services-hero .services-hero__title {
+    font-size: clamp(56px, 6.2vw, 68px);
+  }
+
+  .services-hero .services-hero__description {
+    font-size: clamp(16px, 1.75vw, 18.5px);
+  }
+}
+
+/* Mobile Layout: Clean contrast overlay & responsive wave without horizontal overflow */
+@media (max-width: 767px) {
+  .services-hero {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .services-hero__pattern {
+    left: 50%;
+    top: 28%;
+    width: 240px;
+  }
+
+  .services-hero__leaf {
+    width: 96px;
+    top: -6px;
+    left: -10px;
+  }
+
+  .services-hero__inner {
+    order: 1;
+    padding: 52px 6% 18px;
+  }
+
+  .services-hero__content {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .services-hero__eyebrow {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .services-hero__eyebrow-line {
+    width: 30px;
+  }
+
+  .services-hero__eyebrow-text {
+    font-size: 14px;
+    letter-spacing: 2.4px;
+  }
+
+  .services-hero .services-hero__title {
+    font-size: clamp(38px, 10.6vw, 48px);
+    margin-bottom: 14px;
+  }
+
+  .services-hero .services-hero__description {
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.55;
+    max-width: 420px;
+  }
+
+  .services-hero__visual {
+    order: 2;
+    position: relative;
+    width: 100%;
+    height: clamp(235px, 56vw, 290px);
+    margin-top: -14px;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 18%,
+      #000 42%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 18%,
+      #000 42%,
+      #000 100%
+    );
+  }
+
+  .services-hero__photo-frame {
+    height: 100%;
+    top: 0;
+  }
+
+  .services-hero__photo {
+    object-position: 62% 58%;
+  }
+
+  .services-hero__steam {
+    right: 18%;
+    bottom: 24%;
+    width: 55%;
+    height: 55%;
+  }
+
+  .services-hero__bottom-wave {
+    height: clamp(64px, 15vw, 86px);
+  }
+}
+

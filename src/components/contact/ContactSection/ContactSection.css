@@ -1,0 +1,693 @@
+/* ============================================================
+   ContactSection — Matches Reference Design
+   Maroon: #800808 / #650505, Gold: #F5B94C / #FF8A00, Cream: #FCF7EE
+   ============================================================ */
+
+.cs-section {
+  position: relative;
+  width: 100%;
+  background-color: #FCF3E7;
+  background-image:
+    linear-gradient(180deg, #FDF6EB 0%, #FCF5EB 56px, #FCF3E7 100%),
+    radial-gradient(ellipse 74% 58% at 50% 42%, rgba(255, 250, 242, 0.72) 0%, rgba(252, 243, 231, 0) 100%);
+  padding: 56px 24px 64px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+.cs-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.32;
+  background-image:
+    radial-gradient(rgba(186, 134, 62, 0.08) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(128, 0, 9, 0.03) 0.75px, transparent 0.75px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.cs-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ---- Main Three-Column Grid (30% | 25% | 45%) ---- */
+.cs-top-grid {
+  display: grid;
+  grid-template-columns: 30% 25% 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+/* ---- Left Column: Get in Touch ---- */
+.cs-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-heading-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cs-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: clamp(32px, 3vw, 40px) !important;
+  color: #650505 !important;
+  margin: 0 !important;
+  line-height: 1.15 !important;
+}
+
+.cs-flourish {
+  flex-shrink: 0;
+}
+
+.cs-info__desc {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: #222222 !important;
+  line-height: 1.55 !important;
+  margin: 10px 0 22px !important;
+}
+
+.cs-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cs-info__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cs-info__icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: #800808;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cs-info__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cs-info__primary {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  color: #222222 !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+}
+
+.cs-info__link {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cs-info__link:hover {
+  color: #800808 !important;
+}
+
+.cs-info__secondary {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #4f4641;
+  line-height: 1.4;
+}
+
+.cs-info__map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 2px 0 0;
+  color: #800808;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  width: fit-content;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cs-info__map-btn:hover {
+  color: #650505;
+  transform: translateX(2px);
+}
+
+/* ---- Middle Column: Scalloped Arch Catering Image ---- */
+.cs-image-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-arch-frame {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 320 / 380;
+  filter: drop-shadow(0 8px 18px rgba(101, 5, 5, 0.1));
+}
+
+.cs-clip-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.cs-arch-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cs-arch-photo-wrap {
+  position: absolute;
+  inset: 14px;
+  clip-path: url(#cs-scallop-arch-clip);
+  overflow: hidden;
+  z-index: 2;
+  background-color: #FCF7EE;
+}
+
+.cs-arch-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-arch-frame:hover .cs-arch-photo {
+  transform: scale(1.04);
+}
+
+/* ---- Right Column: Send Us a Message Form Card ---- */
+.cs-form-card {
+  position: relative;
+  background-color: #FFFBF4;
+  border: 1px solid #F5B94C;
+  border-radius: 24px;
+  padding: 36px 28px 26px;
+  margin-top: 22px;
+  box-shadow: 0 6px 20px rgba(101, 5, 5, 0.06);
+  box-sizing: border-box;
+}
+
+.cs-form-badge {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #800808;
+  color: #FFFFFF;
+  border: 3px solid #FCF7EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(128, 8, 8, 0.25);
+}
+
+.cs-form-title {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: clamp(26px, 2.4vw, 32px) !important;
+  color: #650505 !important;
+  text-align: center;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.cs-form-subtitle {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #4f4641 !important;
+  text-align: center;
+  margin: 4px 0 18px !important;
+}
+
+.cs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cs-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.cs-form-row--two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cs-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(128, 8, 8, 0.24);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cs-input-wrap:focus-within {
+  border-color: #800808;
+  box-shadow: 0 0 0 2px rgba(128, 8, 8, 0.12);
+}
+
+.cs-field--error .cs-input-wrap {
+  border-color: #b91c1c;
+}
+
+.cs-input-icon {
+  position: absolute;
+  left: 12px;
+  color: #800808;
+  pointer-events: none;
+}
+
+.cs-input-icon--top {
+  top: 14px;
+}
+
+.cs-input-wrap input,
+.cs-input-wrap select,
+.cs-input-wrap textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #222222;
+  padding: 0 12px 0 38px;
+  box-sizing: border-box;
+}
+
+.cs-input-wrap input,
+.cs-input-wrap select {
+  height: 46px;
+}
+
+.cs-input-wrap textarea {
+  min-height: 110px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  resize: vertical;
+}
+
+.cs-field-error {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: #b91c1c;
+  padding-left: 4px;
+}
+
+.cs-status-notice {
+  margin: 2px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: #FFF4E0;
+  border: 1px solid #F5B94C;
+  color: #650505;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  text-align: center;
+}
+
+.cs-form-submit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.cs-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 55%;
+  min-width: 190px;
+  height: 50px;
+  border-radius: 9999px;
+  border: none;
+  background-color: #800808;
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(128, 8, 8, 0.24);
+  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cs-submit-btn:hover:not(:disabled) {
+  background-color: #650505;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(101, 5, 5, 0.3);
+}
+
+.cs-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---- Service Benefits Strip ---- */
+.cs-benefits {
+  background-color: #FFFBF4;
+  border: 1px solid #F5B94C;
+  border-radius: 24px;
+  padding: 20px 26px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(101, 5, 5, 0.05);
+}
+
+.cs-benefit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 4px 12px;
+}
+
+.cs-benefit__icon {
+  color: #800808;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.cs-benefit__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cs-benefit__text strong {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #650505;
+  line-height: 1.25;
+}
+
+.cs-benefit__text span {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #4f4641;
+  line-height: 1.35;
+}
+
+.cs-benefit__divider {
+  width: 1px;
+  height: 44px;
+  background-color: #F5B94C;
+  opacity: 0.75;
+}
+
+/* ---- Our Location Google Maps Card ---- */
+.cs-location-card {
+  background-color: #FFFBF4;
+  border: 1px solid #F5B94C;
+  border-radius: 24px;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: 25% auto 1fr;
+  gap: 0;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(101, 5, 5, 0.05);
+}
+
+.cs-location__left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 16px;
+}
+
+.cs-location__heading-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-location__pin {
+  color: #800808;
+  flex-shrink: 0;
+}
+
+.cs-location__heading {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: 26px !important;
+  color: #650505 !important;
+  margin: 0 !important;
+  line-height: 1.15 !important;
+}
+
+.cs-location__address {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14px !important;
+  color: #222222 !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+}
+
+.cs-location__directions-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  background-color: #800808;
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  width: fit-content;
+  box-shadow: 0 4px 12px rgba(128, 8, 8, 0.22);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cs-location__directions-btn:hover {
+  background-color: #650505;
+  transform: translateY(-1px);
+}
+
+.cs-location__divider {
+  width: 1px;
+  height: 85%;
+  min-height: 180px;
+  background-color: #F5B94C;
+  margin: 0 24px 0 8px;
+  opacity: 0.75;
+}
+
+.cs-location__map-wrap {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 185, 76, 0.6);
+}
+
+.cs-location__iframe {
+  width: 100%;
+  height: 270px;
+  border: 0;
+  display: block;
+}
+
+/* ============================================================
+   Scroll Entrance Animations
+   ============================================================ */
+.cs-section .cs-info {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-section .cs-image-col {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.cs-section .cs-form-card {
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.cs-section .cs-benefits,
+.cs-section .cs-location-card {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.cs-section--revealed .cs-info,
+.cs-section--revealed .cs-image-col,
+.cs-section--revealed .cs-form-card,
+.cs-section--revealed .cs-benefits,
+.cs-section--revealed .cs-location-card {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   Responsive Breakpoints
+   ============================================================ */
+@media (max-width: 1200px) {
+  .cs-top-grid {
+    grid-template-columns: 32% 24% 1fr;
+    gap: 20px;
+  }
+
+  .cs-location-card {
+    grid-template-columns: 30% auto 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cs-top-grid {
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+  }
+
+  .cs-form-card {
+    grid-column: 1 / -1;
+  }
+
+  .cs-benefits {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .cs-benefit {
+    justify-content: flex-start;
+  }
+
+  .cs-benefit__divider {
+    display: none;
+  }
+
+  .cs-location-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cs-location__divider {
+    display: none;
+  }
+
+  .cs-location__left {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .cs-section {
+    padding: 36px 14px 48px;
+  }
+
+  .cs-top-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cs-arch-frame {
+    max-width: 280px;
+  }
+
+  .cs-form-card {
+    padding: 34px 18px 22px;
+  }
+
+  .cs-form-row--two {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-submit-btn {
+    width: 100%;
+  }
+
+  .cs-benefits {
+    grid-template-columns: 1fr 1fr;
+    padding: 18px 14px;
+    gap: 16px 10px;
+  }
+
+  .cs-benefit {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    padding: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-section .cs-info,
+  .cs-section .cs-image-col,
+  .cs-section .cs-form-card,
+  .cs-section .cs-benefits,
+  .cs-section .cs-location-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
