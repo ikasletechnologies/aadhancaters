@@ -291,6 +291,11 @@
   transform: scale(1);
 }
 
+/* Dot pager — hidden until the grid becomes a mobile carousel */
+.testimonials__dots {
+  display: none;
+}
+
 /* Tablet layout: 2 cards per row */
 @media (max-width: 1024px) {
   .testimonials {
@@ -343,8 +348,51 @@
   }
 
   .testimonials__grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    display: flex;
+    grid-template-columns: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 5%;
+    gap: 16px;
+    margin: 0 -5%;
+    padding: 4px 5% 10px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .testimonials__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonial-card-slot {
+    flex: 0 0 90%;
+    scroll-snap-align: center;
+  }
+
+  .testimonials__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 18px;
+  }
+
+  .testimonials__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(128, 0, 9, 0.22);
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease, width 0.25s ease;
+  }
+
+  .testimonials__dot.is-active {
+    width: 22px;
+    border-radius: 999px;
+    background-color: #800009;
   }
 
   .testimonial-card {

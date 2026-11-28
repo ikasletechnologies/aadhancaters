@@ -118,9 +118,18 @@ function RatingStar({ index }: { index: number }) {
   )
 }
 
-function TestimonialCard({ item, index }: { item: TestimonialItem; index: number }) {
+function TestimonialCard({
+  item,
+  index,
+  slotRef,
+}: {
+  item: TestimonialItem
+  index: number
+  slotRef?: (el: HTMLDivElement | null) => void
+}) {
   return (
     <div
+      ref={slotRef}
       className="testimonial-card-slot"
       style={{ '--card-index': index } as React.CSSProperties}
     >
@@ -164,10 +173,110 @@ function TestimonialCard({ item, index }: { item: TestimonialItem; index: number
 
 export function Testimonials() {
   const sectionRef = useRef<HTMLElement | null>(null)
+  const gridRef = useRef<HTMLDivElement | null>(null)
+  const slotRefs = useRef<Array<HTMLDivElement | null>>([])
+  const [activeIndex, setActiveIndex] = useState(0)
   const [prefersReduced] = useState(() => {
     if (typeof window === 'undefined') return false
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
   })
+
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid || !('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const index = slotRefs.current.indexOf(entry.target as HTMLDivElement)
+            if (index !== -1) setActiveIndex(index)
+          }
+        }
+      },
+      { root: grid, threshold: 0.6 }
+    )
+
+    slotRefs.current.forEach((slot) => {
+      if (slot) observer.observe(slot)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  const scrollToIndex = (index: number) => {
+    slotRefs.current[index]?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    })
+  }
+
+  // Auto-advance the mobile carousel; pause while the user is swiping/touching it.
+  useEffect(() => {
+    if (prefersReduced) return
+
+    const mobileQuery = window.matchMedia('(max-width: 640px)')
+    let timer: number | null = null
+    let paused = false
+    let resumeTimeout: number | null = null
+
+    const advance = () => {
+      if (paused) return
+      setActiveIndex((current) => {
+        const next = (current + 1) % testimonialsData.length
+        slotRefs.current[next]?.scrollIntoView({
+          behavior: 'smooth',
+          inline: 'center',
+          block: 'nearest',
+        })
+        return next
+      })
+    }
+
+    const stop = () => {
+      if (timer !== null) {
+        window.clearInterval(timer)
+        timer = null
+      }
+    }
+
+    const start = () => {
+      stop()
+      if (mobileQuery.matches) {
+        timer = window.setInterval(advance, 4500)
+      }
+    }
+
+    const handleInteractionStart = () => {
+      paused = true
+      if (resumeTimeout !== null) window.clearTimeout(resumeTimeout)
+    }
+
+    const handleInteractionEnd = () => {
+      if (resumeTimeout !== null) window.clearTimeout(resumeTimeout)
+      resumeTimeout = window.setTimeout(() => {
+        paused = false
+      }, 5000)
+    }
+
+    const grid = gridRef.current
+    grid?.addEventListener('pointerdown', handleInteractionStart)
+    grid?.addEventListener('pointerup', handleInteractionEnd)
+    grid?.addEventListener('pointercancel', handleInteractionEnd)
+    mobileQuery.addEventListener('change', start)
+
+    start()
+
+    return () => {
+      stop()
+      if (resumeTimeout !== null) window.clearTimeout(resumeTimeout)
+      grid?.removeEventListener('pointerdown', handleInteractionStart)
+      grid?.removeEventListener('pointerup', handleInteractionEnd)
+      grid?.removeEventListener('pointercancel', handleInteractionEnd)
+      mobileQuery.removeEventListener('change', start)
+    }
+  }, [prefersReduced])
 
   useEffect(() => {
     const section = sectionRef.current
@@ -267,9 +376,30 @@ export function Testimonials() {
           </p>
         </header>
 
-        <div className="testimonials__grid">
+        <div className="testimonials__grid" ref={gridRef}>
           {testimonialsData.map((item, index) => (
-            <TestimonialCard key={item.id} item={item} index={index} />
+            <TestimonialCard
+              key={item.id}
+              item={item}
+              index={index}
+              slotRef={(el) => {
+                slotRefs.current[index] = el
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="testimonials__dots" role="tablist" aria-label="Choose testimonial">
+          {testimonialsData.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`testimonials__dot${index === activeIndex ? ' is-active' : ''}`}
+              role="tab"
+              aria-selected={index === activeIndex}
+              aria-label={`Show testimonial from ${item.name}`}
+              onClick={() => scrollToIndex(index)}
+            />
           ))}
         </div>
       </div>

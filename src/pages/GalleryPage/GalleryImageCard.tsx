@@ -26,6 +26,7 @@ export const GalleryImageCard: React.FC<GalleryImageCardProps> = ({ item, index,
       className="gal-card__img"
       loading={index < 3 ? 'eager' : 'lazy'}
     />
+    <span className="gal-card__caption">{item.title}</span>
     <span className="gal-card__overlay" aria-hidden="true">
       <span className="gal-card__expand-badge">
         <Maximize2 size={20} strokeWidth={2.2} />

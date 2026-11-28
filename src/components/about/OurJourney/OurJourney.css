@@ -11,7 +11,7 @@
   position: relative;
   width: 100%;
   background: linear-gradient(180deg, #fff8ef 0%, #fcf5eb 24%, #fcf5eb 100%);
-  padding: clamp(58px, 5vw, 76px) 5% clamp(68px, 5.8vw, 86px);
+  padding: clamp(46px, 4vw, 60px) 5% clamp(52px, 4.6vw, 66px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -88,7 +88,7 @@
 /* Heading & Subtitle */
 .our-journey__header {
   text-align: center;
-  margin-bottom: clamp(32px, 3.3vw, 48px);
+  margin-bottom: clamp(24px, 2.6vw, 36px);
 }
 
 .our-journey__heading-row {
@@ -116,7 +116,7 @@
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
   font-style: italic;
   font-weight: 700 !important;
-  font-size: clamp(30px, 3.85vw, 56px);
+  font-size: clamp(26px, 3.2vw, 44px);
   line-height: 1.15;
   color: #650008;
   text-align: center;
@@ -128,7 +128,7 @@
 
 .our-journey__subtitle {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: clamp(15px, 1.3vw, 19px);
+  font-size: clamp(13px, 1.1vw, 16px);
   font-weight: 400;
   line-height: 1.5;
   color: #171717;
@@ -145,14 +145,14 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
   align-items: center;
-  gap: clamp(12px, 1.8vw, 28px);
+  gap: clamp(10px, 1.4vw, 22px);
 }
 
 /* Vertical Golden Dividers */
 .our-journey__divider {
   display: block;
   width: 2px;
-  height: clamp(120px, 10vw, 146px);
+  height: clamp(95px, 8vw, 116px);
   border-radius: 999px;
   background: linear-gradient(
     180deg,
@@ -190,10 +190,10 @@
 }
 
 .stat-item__icon {
-  width: clamp(60px, 4.6vw, 68px);
-  height: clamp(60px, 4.6vw, 68px);
+  width: clamp(46px, 3.7vw, 54px);
+  height: clamp(46px, 3.7vw, 54px);
   color: #ff5900;
-  margin-bottom: clamp(10px, 1.1vw, 16px);
+  margin-bottom: clamp(8px, 0.9vw, 13px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -232,7 +232,7 @@
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
   font-weight: 700;
   font-variant-numeric: tabular-nums lining-nums;
-  font-size: clamp(32px, 3.85vw, 56px);
+  font-size: clamp(26px, 3.2vw, 44px);
   line-height: 1.1;
   color: #650008;
 }
@@ -253,7 +253,7 @@
 
 .stat-item__label {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: clamp(14.5px, 1.35vw, 19px);
+  font-size: clamp(12.5px, 1.1vw, 16px);
   font-weight: 500;
   line-height: 1.35;
   color: #171717;
@@ -338,28 +338,28 @@
 
 @media (max-width: 1120px) {
   .our-journey {
-    padding: 58px 4.5% 68px;
+    padding: 46px 4.5% 54px;
   }
 
   .our-journey .our-journey__title {
-    font-size: clamp(38px, 4.2vw, 44px);
+    font-size: clamp(30px, 3.4vw, 36px);
   }
 
   .stat-item__icon {
-    width: 54px;
-    height: 54px;
+    width: 44px;
+    height: 44px;
   }
 
   .stat-item__counter {
-    font-size: clamp(36px, 4vw, 46px);
+    font-size: clamp(29px, 3.3vw, 37px);
   }
 
   .stat-item__label {
-    font-size: 16px;
+    font-size: 13.5px;
   }
 
   .our-journey__divider {
-    height: 115px;
+    height: 92px;
   }
 }
 
@@ -371,8 +371,8 @@
 
   .our-journey__stats {
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px 0;
-    max-width: 600px;
+    gap: 22px 0;
+    max-width: 520px;
     margin: 0 auto;
   }
 
@@ -381,13 +381,13 @@
   }
 
   .stat-item {
-    padding: 10px 14px;
+    padding: 8px 12px;
   }
 }
 
 @media (max-width: 640px) {
   .our-journey {
-    padding: 48px 5% 58px;
+    padding: 38px 5% 46px;
   }
 
   .our-journey__leaf {
@@ -413,24 +413,24 @@
   }
 
   .our-journey .our-journey__title {
-    font-size: clamp(30px, 8vw, 36px);
+    font-size: clamp(25px, 6.6vw, 29px);
   }
 
   .our-journey__subtitle {
-    font-size: 15.5px;
+    font-size: 14px;
   }
 
   .stat-item__icon {
-    width: 42px;
-    height: 42px;
-    margin-bottom: 10px;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 8px;
   }
 
   .stat-item__counter {
-    font-size: clamp(32px, 8.4vw, 38px);
+    font-size: clamp(26px, 6.8vw, 31px);
   }
 
   .stat-item__label {
-    font-size: clamp(14px, 3.8vw, 16px);
+    font-size: clamp(12.5px, 3.2vw, 14px);
   }
 }

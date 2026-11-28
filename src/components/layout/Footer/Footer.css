@@ -63,7 +63,7 @@
 /* Four-column desktop grid: 30% / 20% / 23% / 27% */
 .site-footer__grid {
   display: grid;
-  grid-template-columns: minmax(0, 30fr) minmax(0, 20fr) minmax(0, 23fr) minmax(0, 27fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 40px;
   align-items: start;
 }
@@ -328,12 +328,12 @@ a.site-footer__contact-item:hover .site-footer__contact-icon {
   }
 
   .site-footer__inner {
-    padding: 36px 6% 24px;
+    padding: 28px 6% 16px;
   }
 
   .site-footer__grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
   }
 
   .site-footer__col::after,
@@ -341,20 +341,54 @@ a.site-footer__contact-item:hover .site-footer__contact-icon {
     display: none !important;
   }
 
+  /* Brand and Contact Us take the full width; Quick Links and Our
+     Services sit side by side in their own row. */
+  .site-footer__col:nth-child(1),
+  .site-footer__col:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__logo {
+    margin-bottom: 8px;
+  }
+
   .site-footer__logo-img {
-    width: 160px;
+    width: 150px;
+  }
+
+  .site-footer .site-footer__description {
+    margin-bottom: 14px;
   }
 
   .site-footer .site-footer__heading {
-    font-size: 20px;
-    margin-bottom: 10px;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .site-footer__nav {
+    gap: 2px;
+  }
+
+  .site-footer__contact-list {
+    gap: 8px;
   }
 
   .site-footer .site-footer__description,
   .site-footer__link,
   .site-footer__contact-item {
-    font-size: 15px;
-    line-height: 1.75;
+    font-size: 14.5px;
+  }
+
+  .site-footer .site-footer__description {
+    line-height: 1.55;
+  }
+
+  .site-footer__link {
+    line-height: 1.4;
+  }
+
+  .site-footer__contact-item {
+    line-height: 1.45;
   }
 
   .site-footer__leaf {
@@ -363,7 +397,7 @@ a.site-footer__contact-item:hover .site-footer__contact-icon {
   }
 
   .site-footer__divider {
-    margin: 28px 0 18px;
+    margin: 18px 0 12px;
   }
 
   .site-footer .site-footer__copyright p {
