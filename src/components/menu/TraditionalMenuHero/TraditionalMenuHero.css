@@ -317,20 +317,6 @@
   filter: drop-shadow(0 22px 44px rgba(93, 43, 20, 0.28));
 }
 
-/* Bottom Flowing Decorative Border */
-.flowing-border-wrap {
-  width: 100%;
-  background-color: #fffbf3;
-  line-height: 0;
-  overflow: hidden;
-}
-
-.flowing-border-wrap img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 /* Responsive Media Queries */
 @media (max-width: 1200px) {
   .traditional-menu-card-container {

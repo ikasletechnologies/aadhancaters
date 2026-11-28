@@ -76,11 +76,6 @@ export const TraditionalMenuHero: React.FC<TraditionalMenuHeroProps> = ({
           </div>
         )}
       </div>
-
-      {/* Bottom Flowing Decorative Border */}
-      <div className="flowing-border-wrap" aria-hidden="true">
-        <img src="/images/menu/flowing.png" alt="" />
-      </div>
     </section>
   )
 }
